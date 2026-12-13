@@ -144,3 +144,4 @@ export const fashion = [
     description: 'Adjustable breathable twill caps with curved brim for casual everyday sun protection.',
   },
 ];
+

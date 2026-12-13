@@ -144,3 +144,4 @@ export const computing = [
     description: 'Memory foam ear cushions, swivel-to-mute noise-cancelling mic, and crisp 50mm directional audio drivers.',
   },
 ];
+

@@ -144,3 +144,4 @@ export const electronics = [
     description: 'Make and answer calls right from your wrist with 120+ sports modes, SpO2 monitoring, and IP68 water resistance.',
   },
 ];
+
