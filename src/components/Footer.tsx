@@ -139,7 +139,7 @@ export default function Footer() {
               Top Categories
             </h4>
             <ul className="space-y-2 text-white/80">
-              {STORE_CATEGORIES.slice(0, 7).map((cat) => (
+              {STORE_CATEGORIES.map((cat) => (
                 <li key={cat}>
                   <Link
                     to={`/products?category=${encodeURIComponent(cat)}`}

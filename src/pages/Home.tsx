@@ -8,25 +8,21 @@ import {
   MapPin,
   Truck,
   ShieldCheck,
-  Sparkles,
   Tag,
   Award,
   Flame,
   Gift,
   HeartHandshake,
-  Pill,
-  Dumbbell,
-  Bath,
-  ShoppingBasket,
-  Baby,
-  Dog,
-  Home as HomeIcon,
-  Moon,
+  Tv,
+  Shirt,
+  Laptop,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import {
   STORE_CATEGORIES,
+  CATEGORY_SUBLINKS,
+  StoreCategory,
   getCatalogProducts,
   getRecentlyViewedProducts,
   EnrichedProduct,
@@ -34,71 +30,62 @@ import {
 
 const heroSlides = [
   {
-    image: '/images/Home Sliders/WEB BANNER 10_page-0001.jpg',
-    link: '/products?deal=flash',
-    alt: 'Daily Mega Flash Sales',
+    image: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=1200&q=80',
+    link: '/products?category=Electronics',
+    badge: 'ELECTRONICS MEGA SALE',
+    title: 'Smart TVs, Audio & Gadgets',
+    subtitle: 'Up to 45% Off — Same-Day Kampala Delivery',
   },
   {
-    image: '/images/Home Sliders/SKIN PRODUCTS WEB PAGE.jpg',
-    link: '/products?category=Beauty',
-    alt: 'Beauty & Skincare Essentials',
+    image: 'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1200&q=80',
+    link: '/products?category=Fashion',
+    badge: 'FASHION WEEK UGANDA',
+    title: 'Sneakers, Watches & Everyday Wear',
+    subtitle: 'Fresh arrivals in UGX with Pay on Delivery',
   },
   {
-    image: '/images/Home Sliders/NATURAL INGREDIENTS WEB BANNER.jpg',
-    link: '/products?category=Supplements',
-    alt: '100% Natural Supplements',
-  },
-  {
-    image: '/images/Home Sliders/CHAT WITH US ON WHATSAPP BANNER.jpg',
-    link: '/contact',
-    alt: 'Order via WhatsApp',
-  },
-  {
-    image: '/images/Home Sliders/BEDROOM PRODUCTS WEB BANNER.jpg',
-    link: '/products?category=Bedroom%20Products',
-    alt: 'Wellness & Bedroom Essentials',
+    image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=80',
+    link: '/products?category=Computing',
+    badge: 'COMPUTING & WORKSPACE',
+    title: 'Laptops, Monitors & Fast SSDs',
+    subtitle: 'Official HP, Dell, Lenovo & Apple deals',
   },
 ];
 
 const promoBanners = [
   {
-    image: '/images/Home Sliders/Lower image 1 (1).jpg',
-    link: '/products?category=Supplements',
-    title: 'Daily Supplements & Vitamins',
+    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80',
+    link: '/products?category=Electronics',
+    title: 'Electronics & Audio Deals',
+    tag: 'UP TO 40% OFF',
   },
   {
-    image: '/images/Home Sliders/Lower image 2.jpg',
-    link: '/products?category=Beauty',
-    title: 'Glowing Skin & Personal Care',
+    image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=80',
+    link: '/products?category=Computing',
+    title: 'Computing & Work From Home',
+    tag: 'EXPRESS DELIVERY',
   },
 ];
 
-const categoryIcons: Record<string, React.ElementType> = {
-  Supplements: Pill,
-  Beauty: Sparkles,
-  Bath: Bath,
-  Sports: Dumbbell,
-  Grocery: ShoppingBasket,
-  Baby: Baby,
-  Pets: Dog,
-  Home: HomeIcon,
-  'Bedroom Products': Moon,
+const categoryIcons: Record<StoreCategory, React.ElementType> = {
+  Electronics: Tv,
+  Fashion: Shirt,
+  Computing: Laptop,
 };
 
 const quickShortcuts = [
   { label: 'Flash Sales', icon: Zap, link: '/products?deal=flash', bg: 'bg-[#150089] text-[#20ce41]' },
-  { label: 'Express 24h', icon: Truck, link: '/products?express=true', bg: 'bg-[#20ce41] text-white' },
-  { label: 'Clearance -40%', icon: Tag, link: '/products?discount=30', bg: 'bg-[#150089] text-white' },
-  { label: 'Top Sellers', icon: Flame, link: '/products?sort=popular', bg: 'bg-emerald-600 text-white' },
-  { label: 'Official Brands', icon: Award, link: '/products', bg: 'bg-indigo-900 text-[#20ce41]' },
-  { label: 'Under 50K UGX', icon: Gift, link: '/products?maxPrice=50000', bg: 'bg-[#20ce41] text-white' },
-  { label: 'Pickup Stations', icon: MapPin, link: '/help/shipping', bg: 'bg-[#150089] text-white' },
-  { label: 'Help & Support', icon: HeartHandshake, link: '/help', bg: 'bg-emerald-700 text-white' },
+  { label: 'Electronics', icon: Tv, link: '/products?category=Electronics', bg: 'bg-[#20ce41] text-white' },
+  { label: 'Fashion', icon: Shirt, link: '/products?category=Fashion', bg: 'bg-[#150089] text-white' },
+  { label: 'Computing', icon: Laptop, link: '/products?category=Computing', bg: 'bg-emerald-600 text-white' },
+  { label: 'Express 24h', icon: Truck, link: '/products?express=true', bg: 'bg-indigo-900 text-[#20ce41]' },
+  { label: 'Clearance', icon: Tag, link: '/products?discount=30', bg: 'bg-[#20ce41] text-white' },
+  { label: 'Under 150K', icon: Gift, link: '/products?maxPrice=150000', bg: 'bg-[#150089] text-white' },
+  { label: 'Pickup Hubs', icon: MapPin, link: '/help/shipping', bg: 'bg-emerald-700 text-white' },
 ];
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  // Live countdown timer for Flash Sales (ticks every second like Jumia!)
   const [secondsLeft, setSecondsLeft] = useState(5 * 3600 + 42 * 60 + 19);
   const [recentlyViewed, setRecentlyViewed] = useState<EnrichedProduct[]>([]);
 
@@ -108,66 +95,49 @@ export default function Home() {
 
   // Flash sale products (high discount items)
   const flashSaleProducts = useMemo(
-    () => catalog.filter((p) => p.discountPercent >= 25).slice(0, 14),
+    () => catalog.filter((p) => p.discountPercent >= 25).slice(0, 12),
     [catalog]
   );
 
-  // Top selling items across categories
+  // Top selling items across Electronics, Fashion, and Computing
   const topSellingProducts = useMemo(
-    () => [...catalog].sort((a, b) => b.reviewCount - a.reviewCount).slice(0, 12),
+    () => [...catalog].sort((a, b) => b.reviewCount - a.reviewCount).slice(0, 6),
     [catalog]
   );
 
-  // Category representative thumbnails
+  // Category showcase cards (3 Jumia categories)
   const categoryTiles = useMemo(() => {
     return STORE_CATEGORIES.map((cat) => {
-      const match = catalog.find((p) => p.category === cat);
+      const items = catalog.filter((p) => p.category === cat);
       return {
         category: cat,
-        image: match?.image || '/images/hapa-logo.webp',
-        count: catalog.filter((p) => p.category === cat).length,
+        image: items[0]?.image || '/images/hapa-logo.webp',
+        count: items.length,
+        sublinks: CATEGORY_SUBLINKS[cat],
       };
     });
   }, [catalog]);
 
-  // Curated Jumia-style Department Shelves
+  // The 3 Jumia-style Department Shelves
   const departmentShelves = useMemo(
     () => [
       {
-        title: 'Supplements & Daily Vitamins | Up to 40% Off',
-        category: 'Supplements',
+        title: 'Electronics | Smart TVs, Audio & Gadgets',
+        category: 'Electronics',
         headerClass: 'bg-[#150089] text-white',
-        items: catalog.filter((p) => p.category === 'Supplements').slice(0, 6),
+        items: catalog.filter((p) => p.category === 'Electronics').slice(0, 6),
       },
       {
-        title: 'Beauty, Glow & Skincare Deals',
-        category: 'Beauty',
+        title: "Fashion | Sneakers, Watches & Men's / Women's Wear",
+        category: 'Fashion',
         headerClass: 'bg-[#20ce41] text-white',
-        items: catalog.filter((p) => p.category === 'Beauty').slice(0, 6),
+        items: catalog.filter((p) => p.category === 'Fashion').slice(0, 6),
       },
       {
-        title: 'Sports Nutrition & Active Fitness',
-        category: 'Sports',
+        title: 'Computing | Laptops, Monitors, SSDs & Accessories',
+        category: 'Computing',
         headerClass: 'bg-[#150089] text-white',
-        items: catalog.filter((p) => p.category === 'Sports').slice(0, 6),
-      },
-      {
-        title: 'Bath & Personal Hygiene Essentials',
-        category: 'Bath',
-        headerClass: 'bg-[#20ce41] text-white',
-        items: catalog.filter((p) => p.category === 'Bath').slice(0, 6),
-      },
-      {
-        title: 'Baby, Kids & Mom Care',
-        category: 'Baby',
-        headerClass: 'bg-[#150089] text-white',
-        items: catalog.filter((p) => p.category === 'Baby').slice(0, 6),
-      },
-      {
-        title: 'Supermarket & Natural Grocery',
-        category: 'Grocery',
-        headerClass: 'bg-[#20ce41] text-white',
-        items: catalog.filter((p) => p.category === 'Grocery').slice(0, 6),
+        items: catalog.filter((p) => p.category === 'Computing').slice(0, 6),
       },
     ],
     [catalog]
@@ -205,23 +175,36 @@ export default function Home() {
     <div className="max-w-7xl mx-auto px-3 sm:px-6 py-4 space-y-5">
       {/* 1. JUMIA 3-COLUMN HERO FOLD */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        {/* Left Column: Department Flyout Sidebar */}
-        <aside className="hidden lg:flex lg:col-span-3 bg-white rounded-md shadow-sm border border-gray-200 py-2 flex-col justify-between">
-          <div>
+        {/* Left Column: Department & Subcategory Sidebar (Electronics, Fashion, Computing only) */}
+        <aside className="hidden lg:flex lg:col-span-3 bg-white rounded-md shadow-sm border border-gray-200 py-3 flex-col justify-between">
+          <div className="divide-y divide-gray-100">
             {STORE_CATEGORIES.map((cat) => {
-              const Icon = categoryIcons[cat] || Sparkles;
+              const Icon = categoryIcons[cat];
               return (
-                <Link
-                  key={cat}
-                  to={`/products?category=${encodeURIComponent(cat)}`}
-                  className="flex items-center justify-between px-3.5 py-2 text-[13px] text-gray-700 hover:text-[#150089] hover:bg-blue-50/60 hover:font-semibold transition-colors group"
-                >
-                  <span className="flex items-center gap-2.5 truncate">
-                    <Icon className="w-4 h-4 text-gray-400 group-hover:text-[#20ce41] shrink-0" />
-                    <span className="truncate">{cat}</span>
-                  </span>
-                  <ChevronRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-[#150089]" />
-                </Link>
+                <div key={cat} className="px-3.5 py-2.5 first:pt-1">
+                  <Link
+                    to={`/products?category=${encodeURIComponent(cat)}`}
+                    className="flex items-center justify-between text-sm font-extrabold text-[#150089] hover:text-[#20ce41] transition-colors group"
+                  >
+                    <span className="flex items-center gap-2">
+                      <Icon className="w-4 h-4 text-[#20ce41] shrink-0" />
+                      <span>{cat}</span>
+                    </span>
+                    <ChevronRight className="w-4 h-4 text-gray-300 group-hover:text-[#20ce41]" />
+                  </Link>
+                  <ul className="mt-1.5 pl-6 space-y-1">
+                    {CATEGORY_SUBLINKS[cat].map((sub) => (
+                      <li key={sub.label}>
+                        <Link
+                          to={`/products?category=${encodeURIComponent(cat)}&search=${encodeURIComponent(sub.query)}`}
+                          className="text-xs text-gray-600 hover:text-[#150089] hover:underline block"
+                        >
+                          {sub.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               );
             })}
           </div>
@@ -230,14 +213,14 @@ export default function Home() {
               to="/products"
               className="flex items-center justify-between text-xs font-bold text-[#20ce41] hover:underline"
             >
-              <span>All Categories ({catalog.length})</span>
+              <span>Shop All Products ({catalog.length})</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </aside>
 
         {/* Center Column: Promotional Banner Slider */}
-        <div className="lg:col-span-6 relative rounded-md overflow-hidden shadow-sm bg-white border border-gray-200 min-h-[200px] sm:min-h-[300px] lg:min-h-[360px] group">
+        <div className="lg:col-span-6 relative rounded-md overflow-hidden shadow-sm bg-[#150089] border border-gray-200 min-h-[220px] sm:min-h-[320px] lg:min-h-[380px] group">
           <div
             className="flex h-full transition-transform duration-700 ease-out"
             style={{ transform: `translateX(-${currentSlide * 100}%)` }}
@@ -246,13 +229,22 @@ export default function Home() {
               <Link
                 key={idx}
                 to={slide.link}
-                className="min-w-full h-[200px] sm:h-[300px] lg:h-[360px] block relative"
+                className="min-w-full h-[220px] sm:h-[320px] lg:h-[380px] block relative overflow-hidden"
               >
                 <img
                   src={slide.image}
-                  alt={slide.alt}
+                  alt={slide.title}
                   className="w-full h-full object-cover"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#150089]/90 via-[#150089]/40 to-transparent flex flex-col justify-end p-5 sm:p-7 text-white">
+                  <span className="inline-block w-fit bg-[#20ce41] text-white text-[10px] sm:text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded mb-2">
+                    {slide.badge}
+                  </span>
+                  <h2 className="text-xl sm:text-2xl font-extrabold leading-tight">
+                    {slide.title}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-white/90 mt-1">{slide.subtitle}</p>
+                </div>
               </Link>
             ))}
           </div>
@@ -295,7 +287,6 @@ export default function Home() {
 
         {/* Right Column: Jumia-style Quick Info Cards + Mini Promo Card */}
         <div className="hidden lg:flex lg:col-span-3 flex-col gap-4">
-          {/* Quick Order & Service Card */}
           <div className="bg-white rounded-md shadow-sm border border-gray-200 p-4 space-y-3.5 flex-1 flex flex-col justify-center">
             <a
               href="tel:+256776203930"
@@ -339,14 +330,13 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* Express Delivery Highlight Card */}
           <Link
             to="/products?express=true"
             className="bg-gradient-to-br from-[#150089] to-[#2306b8] text-white rounded-md shadow-sm p-4 flex flex-col justify-between hover:opacity-95 transition-opacity"
           >
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1 bg-[#20ce41] text-white text-[10px] font-black uppercase px-2 py-0.5 rounded">
-                <Zap className="w-3 h-3 fill-current" /> Pure Express
+                <Zap className="w-3 h-3 fill-current" /> Hapa Express
               </span>
               <Truck className="w-5 h-5 text-[#20ce41]" />
             </div>
@@ -374,9 +364,9 @@ export default function Home() {
                 className="flex flex-col items-center text-center group"
               >
                 <div
-                  className={`w-11 h-11 sm:w-13 sm:h-13 rounded-full ${item.bg} flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform`}
+                  className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full ${item.bg} flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform`}
                 >
-                  <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
+                  <Icon className="w-5 h-5" />
                 </div>
                 <span className="text-[11px] sm:text-xs font-semibold text-gray-700 group-hover:text-[#150089] mt-1.5 line-clamp-1">
                   {item.label}
@@ -458,7 +448,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. SHOP BY CATEGORY VISUAL GRID */}
+      {/* 4. SHOP BY CATEGORY — 3 FEATURED DEPARTMENTS (ELECTRONICS, FASHION, COMPUTING) */}
       <section className="bg-white rounded-md shadow-sm border border-gray-200 overflow-hidden">
         <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
           <h2 className="text-base sm:text-lg font-extrabold text-gray-900 uppercase">
@@ -473,26 +463,35 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="p-3 sm:p-4 grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-3">
-          {categoryTiles.map((tile) => (
-            <Link
-              key={tile.category}
-              to={`/products?category=${encodeURIComponent(tile.category)}`}
-              className="group flex flex-col items-center text-center p-2 rounded-md hover:shadow-md border border-transparent hover:border-gray-200 transition-all"
-            >
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-md bg-gray-50 p-1.5 flex items-center justify-center overflow-hidden mb-2">
-                <img
-                  src={tile.image}
-                  alt={tile.category}
-                  className="w-full h-full object-contain group-hover:scale-105 transition-transform"
-                />
-              </div>
-              <span className="text-xs font-semibold text-gray-800 group-hover:text-[#150089] line-clamp-1">
-                {tile.category}
-              </span>
-              <span className="text-[10px] text-gray-400">{tile.count} items</span>
-            </Link>
-          ))}
+        <div className="p-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {categoryTiles.map((tile) => {
+            const Icon = categoryIcons[tile.category];
+            return (
+              <Link
+                key={tile.category}
+                to={`/products?category=${encodeURIComponent(tile.category)}`}
+                className="group flex items-center gap-4 p-4 rounded-md border border-gray-200 hover:border-[#20ce41] hover:shadow-md transition-all bg-gray-50/50"
+              >
+                <div className="w-20 h-20 rounded-md bg-white border border-gray-100 p-1.5 flex items-center justify-center overflow-hidden shrink-0">
+                  <img
+                    src={tile.image}
+                    alt={tile.category}
+                    className="w-full h-full object-contain group-hover:scale-105 transition-transform"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 text-[#150089] group-hover:text-[#20ce41] transition-colors">
+                    <Icon className="w-4 h-4 shrink-0" />
+                    <h3 className="text-base font-extrabold">{tile.category}</h3>
+                  </div>
+                  <p className="text-xs text-gray-500 mt-0.5">{tile.count} products available</p>
+                  <p className="text-[11px] text-[#20ce41] font-bold mt-2 uppercase">
+                    Shop {tile.category} →
+                  </p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
@@ -515,7 +514,7 @@ export default function Home() {
         </div>
 
         <div className="p-3 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-          {topSellingProducts.slice(0, 6).map((product) => (
+          {topSellingProducts.map((product) => (
             <ProductCard key={product.id} product={product} compact />
           ))}
         </div>
@@ -527,18 +526,24 @@ export default function Home() {
           <Link
             key={idx}
             to={banner.link}
-            className="bg-white rounded-md overflow-hidden shadow-sm border border-gray-200 block group"
+            className="bg-[#150089] rounded-md overflow-hidden shadow-sm border border-gray-200 block group relative h-44 sm:h-52"
           >
             <img
               src={banner.image}
               alt={banner.title}
-              className="w-full h-44 sm:h-56 object-cover group-hover:scale-[1.02] transition-transform duration-300"
+              className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
             />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#150089]/85 via-[#150089]/40 to-transparent p-5 flex flex-col justify-end text-white">
+              <span className="inline-block w-fit bg-[#20ce41] text-white text-[10px] font-extrabold uppercase px-2 py-0.5 rounded mb-1.5">
+                {banner.tag}
+              </span>
+              <h3 className="text-lg sm:text-xl font-extrabold">{banner.title}</h3>
+            </div>
           </Link>
         ))}
       </section>
 
-      {/* 7. DEPARTMENT PRODUCT SHELVES (ALTERNATING BLUE & GREEN BARS) */}
+      {/* 7. THE 3 DEPARTMENT PRODUCT SHELVES (ELECTRONICS, FASHION, COMPUTING) */}
       {departmentShelves.map((shelf) => (
         <section
           key={shelf.category}
@@ -588,7 +593,7 @@ export default function Home() {
             <ShieldCheck className="w-8 h-8 text-[#20ce41] shrink-0" />
             <div>
               <p className="font-bold text-gray-900 text-sm">100% Genuine Products</p>
-              <p className="text-xs text-gray-500">Verified natural &amp; imported brands</p>
+              <p className="text-xs text-gray-500">Official Electronics, Fashion &amp; Computing brands</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -599,7 +604,7 @@ export default function Home() {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <Phone className="w-8 h-8 text-[#20ce41] shrink-0" />
+            <Award className="w-8 h-8 text-[#20ce41] shrink-0" />
             <div>
               <p className="font-bold text-gray-900 text-sm">Flexible UGX Payments</p>
               <p className="text-xs text-gray-500">MTN MoMo, Airtel Money &amp; Cash on Delivery</p>
@@ -608,13 +613,15 @@ export default function Home() {
         </div>
 
         <h3 className="text-base font-bold text-[#150089]">
-          Pure Essence Uganda — Your Trusted Online Wellness &amp; Lifestyle Marketplace
+          Hapa Uganda — Online Shopping for Electronics, Fashion &amp; Computing
         </h3>
         <p>
-          Shop over 1,600+ authentic supplements, skincare, bath &amp; beauty essentials, sports nutrition,
-          baby care, groceries, and home products at unbeatable prices in <strong>Ugandan Shillings (UGX)</strong>.
-          Enjoy daily Flash Sales, convenient Pickup Stations across Kampala, Entebbe, Jinja, Mbarara, Gulu, and Mbale,
-          or fast Doorstep Delivery with Mobile Money and Pay-on-Delivery options.
+          Discover top deals across <strong>Electronics</strong> (Smart TVs, Bluetooth speakers, headphones,
+          smartwatches &amp; cameras), <strong>Fashion</strong> (sneakers, watches, bags, jackets &amp; apparel),
+          and <strong>Computing</strong> (HP, Dell, Lenovo &amp; Apple laptops, monitors, SSDs &amp; accessories)
+          — all priced in <strong>Ugandan Shillings (UGX)</strong>. Enjoy daily Flash Sales, convenient Pickup
+          Stations across Kampala, Entebbe, Jinja, Mbarara, Gulu, and Mbale, or fast Doorstep Delivery with
+          MTN Mobile Money, Airtel Money, and Pay-on-Delivery.
         </p>
       </section>
     </div>

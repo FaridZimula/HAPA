@@ -36,7 +36,7 @@ export default function ProductCard({
         name: name || '',
         price: price || 0,
         image: image || '',
-        category: category || 'Supplements',
+        category: category || 'Electronics',
         description: '',
       });
 

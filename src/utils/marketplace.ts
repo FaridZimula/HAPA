@@ -112,18 +112,33 @@ export const UGANDA_REGIONS: UgandaRegion[] = [
 export const FREE_DELIVERY_THRESHOLD = 180000;
 
 export const STORE_CATEGORIES = [
-  'Supplements',
-  'Beauty',
-  'Bath',
-  'Sports',
-  'Grocery',
-  'Baby',
-  'Pets',
-  'Home',
-  'Bedroom Products',
+  'Electronics',
+  'Fashion',
+  'Computing',
 ] as const;
 
 export type StoreCategory = (typeof STORE_CATEGORIES)[number];
+
+export const CATEGORY_SUBLINKS: Record<StoreCategory, { label: string; query: string }[]> = {
+  Electronics: [
+    { label: 'Smart TVs & Video', query: 'TV' },
+    { label: 'Speakers & Home Audio', query: 'Speaker' },
+    { label: 'Headphones & Earbuds', query: 'Earbuds' },
+    { label: 'Cameras & Smartwatches', query: 'Watch' },
+  ],
+  Fashion: [
+    { label: 'Sneakers & Footwear', query: 'Shoes' },
+    { label: "Men's & Women's Wear", query: 'Jacket' },
+    { label: 'Watches & Sunglasses', query: 'Watch' },
+    { label: 'Bags, Wallets & Belts', query: 'Bag' },
+  ],
+  Computing: [
+    { label: 'Laptops & MacBooks', query: 'Laptop' },
+    { label: 'Monitors & Printers', query: 'Monitor' },
+    { label: 'Storage & External SSDs', query: 'SSD' },
+    { label: 'Keyboards, Mice & Routers', query: 'Wireless' },
+  ],
+};
 
 // Deterministic hash from product id so discounts/ratings remain stable across renders
 function hashString(str: string): number {

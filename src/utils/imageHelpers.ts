@@ -5,19 +5,9 @@
  */
 
 const CATEGORY_COLORS: Record<string, string> = {
-    'Supplements': '10B981',
-    'Bath': '3B82F6',
-    'Beauty': 'EC4899',
-    'Bedroom Products': '8B5CF6',
-    'Health Products': '14B8A6',
-    'Lotions': 'F59E0B',
-    'Skin Products': 'EF4444',
-    'Tablets': '6366F1',
-    'Baby': 'FBBF24',
-    'Grocery': '84CC16',
-    'Home': '06B6D4',
-    'Pets': 'F97316',
-    'Sports': 'EAB308'
+    'Electronics': '150089',
+    'Fashion': '20CE41',
+    'Computing': '1E3A8A'
 };
 
 /**

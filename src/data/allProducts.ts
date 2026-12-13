@@ -1,51 +1,27 @@
-// Central product aggregator - combines all category products
-import { supplements } from './categories/Supplements';
-import { bath } from './categories/Bath';
-import { beauty } from './categories/Beauty';
-import { bedroomProducts } from './categories/BedroomProducts';
-import { baby } from './categories/Baby';
-import { grocery } from './categories/Grocery';
-import { home } from './categories/Home';
-import { pets } from './categories/Pets';
-import { sports } from './categories/Sports';
+// Central product aggregator - Electronics, Fashion, and Computing only
+import { electronics } from './categories/Electronics';
+import { fashion } from './categories/Fashion';
+import { computing } from './categories/Computing';
 
-// Combine all products from different categories
+// Combine all products from the 3 active marketplace categories
 export const allProducts = [
-  ...supplements,
-  ...bath,
-  ...beauty,
-  ...bedroomProducts,
-  ...baby,
-  ...grocery,
-  ...home,
-  ...pets,
-  ...sports
+  ...electronics,
+  ...fashion,
+  ...computing,
 ];
 
-// Export individual categories for easy access
+// Export individual categories
 export {
-  supplements,
-  bath,
-  beauty,
-  bedroomProducts,
-  baby,
-  grocery,
-  home,
-  pets,
-  sports
+  electronics,
+  fashion,
+  computing,
 };
 
 // Category mapping for filtering
 export const categoryMapping = {
-  'Supplements': supplements,
-  'Bath': bath,
-  'Beauty': beauty,
-  'Bedroom Products': bedroomProducts,
-  'Baby': baby,
-  'Grocery': grocery,
-  'Home': home,
-  'Pets': pets,
-  'Sports': sports
+  'Electronics': electronics,
+  'Fashion': fashion,
+  'Computing': computing,
 };
 
 // Get products by category

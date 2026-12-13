@@ -20,10 +20,10 @@ import {
 const ITEMS_PER_PAGE = 24;
 
 const priceBrackets = [
-  { label: 'Under UGX 50,000', min: 0, max: 50000 },
-  { label: 'UGX 50,000 - 100,000', min: 50000, max: 100000 },
-  { label: 'UGX 100,000 - 180,000', min: 100000, max: 180000 },
-  { label: 'Above UGX 180,000', min: 180000, max: 9999999 },
+  { label: 'Under UGX 100,000', min: 0, max: 100000 },
+  { label: 'UGX 100,000 - 300,000', min: 100000, max: 300000 },
+  { label: 'UGX 300,000 - 1,000,000', min: 300000, max: 1000000 },
+  { label: 'Above UGX 1,000,000', min: 1000000, max: 99999999 },
 ];
 
 export default function Products() {

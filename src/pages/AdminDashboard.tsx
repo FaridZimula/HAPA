@@ -251,10 +251,9 @@ export default function AdminDashboard() {
                                     <div>
                                         <label className="block text-sm font-semibold text-gray-700 mb-1">Category</label>
                                         <select name="category" defaultValue={editingProduct?.category} className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#20ce41] outline-none">
-                                            <option>Supplements</option>
-                                            <option>Beauty</option>
-                                            <option>Grocery</option>
-                                            <option>Home</option>
+                                            <option>Electronics</option>
+                                            <option>Fashion</option>
+                                            <option>Computing</option>
                                         </select>
                                     </div>
                                     <button type="submit" className="w-full bg-[#20ce41] text-white py-4 rounded-xl font-bold hover:bg-[#1ab338] transition-all mt-6 shadow-lg shadow-[#20ce41]/20">
