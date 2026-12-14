@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { API_BASE_URL } from '../utils/api';
 import { Package, Bell, DollarSign, Plus, Edit2, Trash2, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -35,14 +36,14 @@ export default function AdminDashboard() {
     }, []);
 
     const fetchProducts = async () => {
-        const res = await fetch('http://localhost:5000/api/products');
+        const res = await fetch(`${API_BASE_URL}/api/products`);
         const data = await res.json();
         setProducts(data);
     };
 
     const fetchNotifications = async () => {
         const token = localStorage.getItem('token');
-        const res = await fetch('http://localhost:5000/api/notifications', {
+        const res = await fetch(`${API_BASE_URL}/api/notifications`, {
             headers: { 'Authorization': `Bearer ${token}` }
         });
         const data = await res.json();
@@ -52,7 +53,7 @@ export default function AdminDashboard() {
     const handleDeleteProduct = async (id: string) => {
         if (!window.confirm('Are you sure you want to delete this product?')) return;
         const token = localStorage.getItem('token');
-        await fetch(`http://localhost:5000/api/products/${id}`, {
+        await fetch(`${API_BASE_URL}/api/products/${id}`, {
             method: 'DELETE',
             headers: { 'Authorization': `Bearer ${token}` }
         });
@@ -211,8 +212,8 @@ export default function AdminDashboard() {
                                     const data = Object.fromEntries(formData.entries());
                                     const token = localStorage.getItem('token');
                                     const url = editingProduct
-                                        ? `http://localhost:5000/api/products/${editingProduct._id}`
-                                        : 'http://localhost:5000/api/products';
+                                        ? `${API_BASE_URL}/api/products/${editingProduct._id}`
+                                        : `${API_BASE_URL}/api/products`;
 
                                     await fetch(url, {
                                         method: editingProduct ? 'PUT' : 'POST',

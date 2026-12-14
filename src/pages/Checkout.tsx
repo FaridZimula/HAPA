@@ -13,6 +13,7 @@ import {
   ArrowLeft,
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { API_BASE_URL } from '../utils/api';
 import {
   UGANDA_REGIONS,
   FREE_DELIVERY_THRESHOLD,
@@ -101,7 +102,7 @@ export default function Checkout() {
     setActiveStep(3);
   };
 
-  const handleConfirmOrder = (e: React.FormEvent) => {
+  const handleConfirmOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     const orderNumber = `HP-UG-${Math.floor(100000 + Math.random() * 900000)}`;
     const deliverySummary =
@@ -121,6 +122,36 @@ export default function Checkout() {
       total: grandTotal,
       items: cartItems.map((i) => ({ name: i.name, quantity: i.quantity, price: i.price })),
     };
+
+    // Persist order to Coolify MongoDB backend when available
+    try {
+      await fetch(`${API_BASE_URL}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          orderNumber,
+          customerName: fullName,
+          email,
+          phone,
+          region: selectedRegion.name,
+          deliveryMethod,
+          deliverySummary,
+          paymentMethod,
+          momoPhone,
+          items: cartItems.map((i) => ({
+            productId: i.id,
+            name: i.name,
+            quantity: i.quantity,
+            price: i.price,
+          })),
+          subtotal: cartSubtotal,
+          deliveryFee,
+          total: grandTotal,
+        }),
+      });
+    } catch {
+      // Keep checkout flow smooth even if backend is offline
+    }
 
     setPlacedOrder(summary);
     clearCart();

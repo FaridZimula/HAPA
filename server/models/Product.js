@@ -10,7 +10,7 @@ const productSchema = new mongoose.Schema({
         type: Number,
         required: true
     },
-    originalPrice: Number, // In case of discounts
+    originalPrice: Number,
     image: {
         type: String,
         required: true
@@ -19,7 +19,7 @@ const productSchema = new mongoose.Schema({
     category: {
         type: String,
         required: true,
-        enum: ['Supplements', 'Sports', 'Bath', 'Beauty', 'Grocery', 'Home', 'Baby', 'Pets', 'Bedroom Products']
+        enum: ['Electronics', 'Fashion', 'Computing']
     },
     stock: {
         type: Number,
@@ -28,6 +28,10 @@ const productSchema = new mongoose.Schema({
     isFeatured: {
         type: Boolean,
         default: false
+    },
+    createdAt: {
+        type: Date,
+        default: Date.now
     },
     updatedAt: {
         type: Date,

@@ -11,10 +11,10 @@ const userSchema = new mongoose.Schema({
     },
     password: {
         type: String,
-        required: function () { return !this.socialId; } // Password only required for email auth
+        required: function () { return !this.socialId; }
     },
     name: String,
-    socialId: String, // For Google/Facebook/Apple unique IDs
+    socialId: String,
     provider: {
         type: String,
         enum: ['local', 'google', 'facebook', 'apple'],
@@ -31,14 +31,12 @@ const userSchema = new mongoose.Schema({
     }
 });
 
-// Hash password before saving
-userSchema.pre('save', async function (next) {
-    if (!this.isModified('password')) return next();
+// Hash password before saving (Mongoose 9 async hook style - no next callback)
+userSchema.pre('save', async function () {
+    if (!this.isModified('password') || !this.password) return;
     this.password = await bcrypt.hash(this.password, 10);
-    next();
 });
 
-// Method to compare password
 userSchema.methods.comparePassword = async function (candidatePassword) {
     return bcrypt.compare(candidatePassword, this.password);
 };
