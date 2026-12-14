@@ -2,6 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html,
+  body,
+  button,
+  input,
+  select,
+  textarea {
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
 /* ===== Muted images =====
    Fades out and desaturates every image in the page content so it doesn't
    overpower the text and prices. Header/footer logos are left alone.
