@@ -15,3 +15,4 @@ ENV DB_PATH=/app/data/hapa.db
 EXPOSE 5000
 
 CMD ["node", "index.js"]
+
