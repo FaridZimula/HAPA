@@ -1,30 +1,34 @@
 const jwt = require('jsonwebtoken');
-const User = require('../models/User');
+const { queryOne } = require('../db');
 
-const auth = async (req, res, next) => {
-    try {
-        const token = req.header('Authorization')?.replace('Bearer ', '');
-        if (!token) throw new Error();
+const JWT_SECRET = process.env.JWT_SECRET || 'hapa-uganda-dev-secret-change-in-coolify';
 
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
-        const user = await User.findOne({ _id: decoded.id });
+const auth = (req, res, next) => {
+  try {
+    const token = req.header('Authorization')?.replace('Bearer ', '');
+    if (!token) return res.status(401).json({ error: 'Please authenticate.' });
 
-        if (!user) throw new Error();
+    const decoded = jwt.verify(token, JWT_SECRET);
+    const user = queryOne('SELECT id, email, name, role, createdAt FROM users WHERE id = ?', [
+      decoded.id,
+    ]);
 
-        req.token = token;
-        req.user = user;
-        next();
-    } catch (e) {
-        res.status(401).send({ error: 'Please authenticate.' });
-    }
+    if (!user) return res.status(401).json({ error: 'Please authenticate.' });
+
+    req.token = token;
+    req.user = user;
+    next();
+  } catch {
+    res.status(401).json({ error: 'Please authenticate.' });
+  }
 };
 
 const admin = (req, res, next) => {
-    if (req.user && req.user.role === 'admin') {
-        next();
-    } else {
-        res.status(403).send({ error: 'Access denied. Admins only.' });
-    }
+  if (req.user && req.user.role === 'admin') {
+    next();
+  } else {
+    res.status(403).json({ error: 'Access denied. Admins only.' });
+  }
 };
 
-module.exports = { auth, admin };
+module.exports = { auth, admin, JWT_SECRET };
