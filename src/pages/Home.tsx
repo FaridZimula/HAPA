@@ -111,7 +111,7 @@ export default function Home() {
       const items = catalog.filter((p) => p.category === cat);
       return {
         category: cat,
-        image: items[0]?.image || '/images/hapa-logo.webp',
+        image: items[0]?.image || '/images/HAPA LOGO.png',
         count: items.length,
         sublinks: CATEGORY_SUBLINKS[cat],
       };

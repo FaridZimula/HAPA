@@ -29,9 +29,9 @@ export default function Footer() {
           {/* Brand Logo */}
           <div className="lg:col-span-3 flex items-center gap-3">
             <img
-              src="/images/hapa-logo.webp"
+              src="/images/HAPA LOGO.png"
               alt="Hapa E-Commerce"
-              className="h-12 w-auto bg-white rounded-md px-2.5 py-1.5 object-contain"
+              className="h-14 w-auto bg-white rounded-md px-3 py-1 object-contain"
             />
           </div>
 

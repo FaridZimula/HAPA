@@ -183,9 +183,9 @@ export default function Navbar() {
 
               <Link to="/" className="flex items-center gap-2 group">
                 <img
-                  src="/images/hapa-logo.webp"
+                  src="/images/HAPA LOGO.png"
                   alt="Hapa E-Commerce"
-                  className="h-9 sm:h-11 w-auto object-contain"
+                  className="h-11 sm:h-14 w-auto object-contain"
                 />
               </Link>
             </div>
