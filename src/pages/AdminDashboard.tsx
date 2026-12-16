@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { API_BASE_URL } from '../utils/api';
 import { formatUGX } from '../utils/marketplace';
+import GoogleSignInButton from '../components/GoogleSignInButton';
 import {
   LayoutDashboard,
   ShoppingBag,
@@ -22,8 +23,10 @@ import {
   Mail,
   MessageCircle,
   Search,
-  ShieldAlert,
+  ShieldCheck,
   TrendingUp,
+  LogOut,
+  ArrowLeft,
 } from 'lucide-react';
 
 interface AdminProduct {
@@ -133,7 +136,8 @@ const STATUS_BADGE: Record<string, string> = {
 };
 
 export default function AdminDashboard() {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
+  const [adminAuthError, setAdminAuthError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<AdminTab>('overview');
   const [overview, setOverview] = useState<OverviewStats | null>(null);
   const [orders, setOrders] = useState<AdminOrder[]>([]);
@@ -286,25 +290,78 @@ export default function AdminDashboard() {
     return `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
   };
 
-  // Guard non-admin users cleanly
-  if (!user || user.role !== 'admin') {
+  // Dedicated full-screen Admin Login Form (no storefront header) — locked to Google account faridzimula602@gmail.com
+  const isAuthorizedAdmin =
+    Boolean(user) &&
+    user?.role === 'admin' &&
+    (user?.email || '').toLowerCase() === 'faridzimula602@gmail.com';
+
+  if (!isAuthorizedAdmin) {
     return (
-      <div className="max-w-xl mx-auto px-4 py-16 text-center">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
-          <div className="w-14 h-14 rounded-full bg-[#150089]/10 text-[#150089] flex items-center justify-center mx-auto mb-4">
-            <ShieldAlert className="w-7 h-7" />
+      <div className="min-h-screen bg-gradient-to-br from-[#150089] via-[#1c04a8] to-[#0d0054] flex items-center justify-center px-4 py-10">
+        <div className="max-w-md w-full bg-white rounded-2xl shadow-2xl p-8 border border-white/10">
+          <div className="text-center mb-7">
+            <img
+              src="/images/HAPA LOGO.png"
+              alt="HAPA"
+              className="h-14 w-auto mx-auto mb-4 object-contain"
+            />
+            <span className="inline-flex items-center gap-1.5 bg-[#150089]/10 text-[#150089] text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#20ce41]" />
+              Admin Operations Portal
+            </span>
+            <h1 className="text-2xl font-extrabold text-gray-900 mt-3">Admin Sign In</h1>
+            <p className="text-xs text-gray-500 mt-1">
+              Sign in with the authorized Google Admin account (
+              <strong className="text-gray-700">faridzimula602@gmail.com</strong>) to manage
+              orders, financials, users, and alerts.
+            </p>
           </div>
-          <h1 className="text-xl font-extrabold text-gray-900 mb-2">Admin Access Required</h1>
-          <p className="text-sm text-gray-600 mb-6">
-            Please sign in with your Hapa Admin account to view orders, financials, users, and live
-            business operations.
-          </p>
-          <Link
-            to="/login"
-            className="inline-block bg-[#20ce41] hover:bg-[#1ab338] text-white font-bold text-sm px-6 py-2.5 rounded-md uppercase transition-colors"
-          >
-            Sign In as Admin
-          </Link>
+
+          {user && !isAuthorizedAdmin && (
+            <div className="mb-5 p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900">
+              <p className="font-bold">Signed in as {user.email}</p>
+              <p className="mt-0.5">
+                This account does not have Admin privileges. Sign out and continue with{' '}
+                <strong>faridzimula602@gmail.com</strong> via Google.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  logout();
+                  setAdminAuthError(null);
+                }}
+                className="mt-2.5 inline-flex items-center gap-1.5 bg-amber-600 hover:bg-amber-700 text-white font-bold px-3 py-1.5 rounded-md text-xs"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                Sign Out &amp; Switch Account
+              </button>
+            </div>
+          )}
+
+          {adminAuthError && (
+            <div className="mb-5 p-3.5 bg-red-50 border-l-4 border-red-500 text-red-700 text-xs rounded-r-md">
+              {adminAuthError}
+            </div>
+          )}
+
+          <div className="py-2">
+            <GoogleSignInButton
+              text="signin_with"
+              onSuccess={() => setAdminAuthError(null)}
+              onError={(msg) => setAdminAuthError(msg)}
+            />
+          </div>
+
+          <div className="mt-7 pt-5 border-t border-gray-100 text-center">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#150089] hover:text-[#20ce41] transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Back to HAPA Storefront
+            </Link>
+          </div>
         </div>
       </div>
     );
@@ -448,6 +505,24 @@ export default function AdminDashboard() {
               <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
               <span>{refreshing ? 'Refreshing...' : 'Refresh Live Data'}</span>
             </button>
+
+            <div className="mt-3 pt-3 border-t border-gray-100 flex flex-col gap-1.5">
+              <Link
+                to="/"
+                className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-gray-50 hover:bg-gray-100 text-xs font-bold text-[#150089]"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>View Storefront</span>
+              </Link>
+              <button
+                type="button"
+                onClick={logout}
+                className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-bold text-red-600 hover:bg-red-50"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Sign Out</span>
+              </button>
+            </div>
           </div>
         </aside>
 

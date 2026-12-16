@@ -120,6 +120,12 @@ async function initDb() {
   safeAddColumn('orders', "paymentStatus TEXT NOT NULL DEFAULT 'unpaid'");
   safeAddColumn('orders', "paymentReference TEXT DEFAULT ''");
 
+  // Enforce that only the designated Google admin account can hold admin role
+  const adminEmail = (process.env.ADMIN_EMAIL || 'faridzimula602@gmail.com').toLowerCase();
+  const demoteStmt = db.prepare("UPDATE users SET role = 'user' WHERE lower(email) != ? OR googleId = ''");
+  demoteStmt.run([adminEmail]);
+  demoteStmt.free();
+
   saveDb();
   console.log(`SQLite database ready at ${DB_PATH}`);
   return db;

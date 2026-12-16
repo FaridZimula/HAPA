@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
@@ -23,44 +23,53 @@ import AdminDashboard from './pages/AdminDashboard';
 import Offers from './pages/Offers';
 import ForgotPassword from './pages/ForgotPassword';
 
+function AppShell() {
+  const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith('/admin');
+
+  return (
+    <div className="min-h-screen bg-[#f1f1f2] flex flex-col text-gray-800">
+      {!isAdminRoute && <Navbar />}
+      <main className="flex-grow w-full overflow-x-hidden">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/offers" element={<Offers />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/login" element={<LoginForm />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/help" element={<Help />} />
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/help/shipping" element={<Shipping />} />
+          <Route path="/help/returns" element={<Returns />} />
+          <Route path="/help/payments" element={<Payments />} />
+          <Route path="/help/product-care" element={<ProductCare />} />
+          <Route
+            path="/register"
+            element={
+              <div className="min-h-screen flex items-center justify-center bg-[#f1f1f2] px-4 py-8">
+                <RegistrationForm />
+              </div>
+            }
+          />
+          <Route path="/shop-detail/:id" element={<ShopDetail />} />
+        </Routes>
+      </main>
+      {!isAdminRoute && <WhatsAppButton />}
+      {!isAdminRoute && <Footer />}
+    </div>
+  );
+}
+
 function App() {
   return (
     <AuthProvider>
       <CartProvider>
         <Router>
           <ScrollToTop />
-          <div className="min-h-screen bg-[#f1f1f2] flex flex-col text-gray-800">
-            <Navbar />
-            <main className="flex-grow w-full overflow-x-hidden">
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/products" element={<Products />} />
-                <Route path="/offers" element={<Offers />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/cart" element={<Cart />} />
-                <Route path="/checkout" element={<Checkout />} />
-                <Route path="/login" element={<LoginForm />} />
-                <Route path="/forgot-password" element={<ForgotPassword />} />
-                <Route path="/help" element={<Help />} />
-                <Route path="/admin" element={<AdminDashboard />} />
-                <Route path="/help/shipping" element={<Shipping />} />
-                <Route path="/help/returns" element={<Returns />} />
-                <Route path="/help/payments" element={<Payments />} />
-                <Route path="/help/product-care" element={<ProductCare />} />
-                <Route
-                  path="/register"
-                  element={
-                    <div className="min-h-screen flex items-center justify-center bg-[#f1f1f2] px-4 py-8">
-                      <RegistrationForm />
-                    </div>
-                  }
-                />
-                <Route path="/shop-detail/:id" element={<ShopDetail />} />
-              </Routes>
-            </main>
-            <WhatsAppButton />
-            <Footer />
-          </div>
+          <AppShell />
         </Router>
       </CartProvider>
     </AuthProvider>

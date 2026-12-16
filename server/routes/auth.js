@@ -49,9 +49,8 @@ router.post('/register', async (req, res) => {
       return res.status(400).json({ message: 'User already exists with this email' });
     }
 
-    const countRow = queryOne('SELECT COUNT(*) AS count FROM users');
-    const isFirstOrOwner = (countRow && countRow.count === 0) || email === ADMIN_EMAIL;
-    const role = isFirstOrOwner ? 'admin' : 'user';
+    // Email/password registrations are always standard customers; only Google account ADMIN_EMAIL gets admin
+    const role = 'user';
 
     const hashedPassword = await bcrypt.hash(password, 10);
     const createdAt = new Date().toISOString();
@@ -165,10 +164,12 @@ router.post('/login', async (req, res) => {
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) return res.status(400).json({ message: 'Invalid credentials' });
 
+    // Email/password login never elevates to admin — only verified Google Sign-In for ADMIN_EMAIL does
+    const safeUser = { ...user, role: 'user' };
     const token = jwt.sign({ id: user.id }, JWT_SECRET, { expiresIn: '7d' });
     res.json({
       token,
-      user: formatUser(user),
+      user: formatUser(safeUser),
     });
   } catch (err) {
     res.status(500).json({ message: err.message });
@@ -203,10 +204,10 @@ router.post('/google', async (req, res) => {
 
     let user = queryOne('SELECT * FROM users WHERE email = ?', [email]);
 
+    const isOwnerAdmin = email === ADMIN_EMAIL;
+    const role = isOwnerAdmin ? 'admin' : 'user';
+
     if (!user) {
-      const countRow = queryOne('SELECT COUNT(*) AS count FROM users');
-      const isFirstOrOwner = (countRow && countRow.count === 0) || email === ADMIN_EMAIL;
-      const role = isFirstOrOwner ? 'admin' : 'user';
       const randomPass = await bcrypt.hash(crypto.randomBytes(24).toString('hex'), 10);
       const createdAt = new Date().toISOString();
 
@@ -219,8 +220,6 @@ router.post('/google', async (req, res) => {
       );
       user = queryOne('SELECT * FROM users WHERE id = ?', [lastInsertId]);
     } else {
-      // Mark email verified and update googleId/avatar if needed
-      const role = email === ADMIN_EMAIL ? 'admin' : user.role;
       runSql(
         'UPDATE users SET emailVerified = 1, googleId = ?, avatar = ?, role = ? WHERE id = ?',
         [googleId || user.googleId, avatar || user.avatar, role, user.id]
@@ -228,10 +227,12 @@ router.post('/google', async (req, res) => {
       user = queryOne('SELECT * FROM users WHERE id = ?', [user.id]);
     }
 
+    // Email/password login never elevates to admin — only verified Google Sign-In for ADMIN_EMAIL does
+    const safeUser = { ...user, role: 'user' };
     const token = jwt.sign({ id: user.id }, JWT_SECRET, { expiresIn: '7d' });
     res.json({
       token,
-      user: formatUser(user),
+      user: formatUser(safeUser),
     });
   } catch (err) {
     res.status(500).json({ message: err.message || 'Google sign-in failed' });
