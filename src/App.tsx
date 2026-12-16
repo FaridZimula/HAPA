@@ -21,6 +21,7 @@ import Payments from './pages/help/Payments';
 import ProductCare from './pages/help/ProductCare';
 import AdminDashboard from './pages/AdminDashboard';
 import Offers from './pages/Offers';
+import ForgotPassword from './pages/ForgotPassword';
 
 function App() {
   return (
@@ -39,6 +40,7 @@ function App() {
                 <Route path="/cart" element={<Cart />} />
                 <Route path="/checkout" element={<Checkout />} />
                 <Route path="/login" element={<LoginForm />} />
+                <Route path="/forgot-password" element={<ForgotPassword />} />
                 <Route path="/help" element={<Help />} />
                 <Route path="/admin" element={<AdminDashboard />} />
                 <Route path="/help/shipping" element={<Shipping />} />

@@ -53,6 +53,13 @@ async function initDb() {
       phone TEXT DEFAULT '',
       region TEXT DEFAULT '',
       role TEXT NOT NULL DEFAULT 'user',
+      emailVerified INTEGER NOT NULL DEFAULT 0,
+      verificationCode TEXT DEFAULT '',
+      verificationExpires TEXT DEFAULT '',
+      resetCode TEXT DEFAULT '',
+      resetExpires TEXT DEFAULT '',
+      googleId TEXT DEFAULT '',
+      avatar TEXT DEFAULT '',
       createdAt TEXT NOT NULL
     );
 
@@ -100,10 +107,18 @@ async function initDb() {
     );
   `);
 
-  // Safe migrations for existing hapa.db files on Coolify Persistent Storage
+  // Safe migrations for existing hapa.db files
   safeAddColumn('users', "phone TEXT DEFAULT ''");
   safeAddColumn('users', "region TEXT DEFAULT ''");
+  safeAddColumn('users', 'emailVerified INTEGER NOT NULL DEFAULT 0');
+  safeAddColumn('users', "verificationCode TEXT DEFAULT ''");
+  safeAddColumn('users', "verificationExpires TEXT DEFAULT ''");
+  safeAddColumn('users', "resetCode TEXT DEFAULT ''");
+  safeAddColumn('users', "resetExpires TEXT DEFAULT ''");
+  safeAddColumn('users', "googleId TEXT DEFAULT ''");
+  safeAddColumn('users', "avatar TEXT DEFAULT ''");
   safeAddColumn('orders', "paymentStatus TEXT NOT NULL DEFAULT 'unpaid'");
+  safeAddColumn('orders', "paymentReference TEXT DEFAULT ''");
 
   saveDb();
   console.log(`SQLite database ready at ${DB_PATH}`);

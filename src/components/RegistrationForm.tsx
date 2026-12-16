@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Link, useNavigate } from 'react-router-dom';
 import { UGANDA_REGIONS } from '../utils/marketplace';
+import GoogleSignInButton from './GoogleSignInButton';
+import { MailCheck, CheckCircle2 } from 'lucide-react';
 
 export default function RegistrationForm() {
   const [name, setName] = useState('');
@@ -11,8 +13,15 @@ export default function RegistrationForm() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
+  const [info, setInfo] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const { register } = useAuth();
+
+  // Email verification step after sign-up
+  const [step, setStep] = useState<'register' | 'verify'>('register');
+  const [verificationCode, setVerificationCode] = useState('');
+  const [demoCode, setDemoCode] = useState<string | undefined>(undefined);
+
+  const { register, verifyEmail, resendVerification } = useAuth();
   const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -24,8 +33,14 @@ export default function RegistrationForm() {
     setIsLoading(true);
     setError('');
     try {
-      await register(email, password, name, phone, region);
-      navigate('/');
+      const result = await register(email, password, name, phone, region);
+      setDemoCode(result.demoCode);
+      setInfo(
+        result.emailSent
+          ? `We sent a 6-digit verification code to ${email}.`
+          : `Enter the 6-digit verification code below to verify ${email}.`
+      );
+      setStep('verify');
     } catch (err: any) {
       setError(err.message || 'Registration failed. Please try again.');
     } finally {
@@ -33,12 +48,109 @@ export default function RegistrationForm() {
     }
   };
 
+  const handleVerify = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setError('');
+    try {
+      await verifyEmail(email, verificationCode);
+      navigate('/');
+    } catch (err: any) {
+      setError(err.message || 'Invalid verification code.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleResend = async () => {
+    setError('');
+    try {
+      const res = await resendVerification(email);
+      setDemoCode(res.demoCode);
+      setInfo('A new 6-digit verification code has been generated.');
+    } catch (err: any) {
+      setError(err.message || 'Could not resend code.');
+    }
+  };
+
+  if (step === 'verify') {
+    return (
+      <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
+        <div className="max-w-md w-full p-8 bg-white rounded-2xl shadow-xl border border-gray-100">
+          <div className="text-center mb-6">
+            <div className="w-14 h-14 rounded-full bg-[#20ce41]/15 text-[#20ce41] flex items-center justify-center mx-auto mb-3">
+              <MailCheck className="w-7 h-7" />
+            </div>
+            <h2 className="text-2xl font-bold text-[#150089]">Verify Your Email</h2>
+            <p className="text-sm text-gray-500 mt-1">{info}</p>
+          </div>
+
+          {demoCode && (
+            <div className="mb-5 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-center text-xs text-[#150089]">
+              <p className="font-semibold">Verification Code (SMTP not configured yet):</p>
+              <p className="text-2xl font-extrabold tracking-[0.25em] mt-1">{demoCode}</p>
+            </div>
+          )}
+
+          {error && (
+            <div className="mb-5 p-3.5 bg-red-50 border-l-4 border-red-500 text-red-700 text-sm">
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={handleVerify} className="space-y-5">
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                6-Digit Verification Code
+              </label>
+              <input
+                type="text"
+                maxLength={6}
+                value={verificationCode}
+                onChange={(e) => setVerificationCode(e.target.value)}
+                placeholder="123456"
+                required
+                className="w-full px-4 py-3 text-center text-xl font-extrabold tracking-[0.3em] rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#20ce41] outline-none"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="w-full bg-[#20ce41] hover:bg-[#1ab338] text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-70"
+            >
+              <CheckCircle2 className="w-5 h-5" />
+              <span>{isLoading ? 'Verifying...' : 'Verify Email & Continue'}</span>
+            </button>
+          </form>
+
+          <div className="mt-5 flex items-center justify-between text-xs">
+            <button
+              type="button"
+              onClick={handleResend}
+              className="text-[#150089] font-bold hover:underline"
+            >
+              Resend Code
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/')}
+              className="text-gray-500 hover:text-gray-800"
+            >
+              Skip for now →
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
       <div className="max-w-md w-full p-8 bg-white rounded-2xl shadow-xl border border-gray-100">
-        <div className="text-center mb-10">
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">Create Account</h2>
-          <p className="text-gray-500">Join Hapa Uganda today</p>
+        <div className="text-center mb-8">
+          <h2 className="text-3xl font-bold text-[#150089] mb-2">Create Account</h2>
+          <p className="text-gray-500 text-sm">Join HAPA Uganda today</p>
         </div>
 
         {error && (
@@ -47,9 +159,25 @@ export default function RegistrationForm() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <div className="mb-6">
+          <GoogleSignInButton
+            text="signup_with"
+            onSuccess={() => navigate('/')}
+            onError={(msg) => setError(msg)}
+          />
+          <div className="mt-5 relative">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-gray-200"></div>
+            </div>
+            <div className="relative flex justify-center text-xs">
+              <span className="px-3 bg-white text-gray-500">Or sign up with email</span>
+            </div>
+          </div>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2">
+            <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-1.5">
               Full Name
             </label>
             <input
@@ -57,13 +185,13 @@ export default function RegistrationForm() {
               id="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#20ce41] focus:border-transparent transition-all outline-none"
-              placeholder="John Doe"
+              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#20ce41] focus:border-transparent transition-all outline-none"
+              placeholder="Sarah Nakato"
               required
             />
           </div>
           <div>
-            <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
+            <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-1.5">
               Email Address
             </label>
             <input
@@ -71,14 +199,14 @@ export default function RegistrationForm() {
               id="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#20ce41] focus:border-transparent transition-all outline-none"
+              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#20ce41] focus:border-transparent transition-all outline-none"
               placeholder="name@example.com"
               required
             />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label htmlFor="phone" className="block text-sm font-semibold text-gray-700 mb-2">
+              <label htmlFor="phone" className="block text-sm font-semibold text-gray-700 mb-1.5">
                 Phone Number
               </label>
               <input
@@ -86,20 +214,20 @@ export default function RegistrationForm() {
                 id="phone"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#20ce41] focus:border-transparent transition-all outline-none"
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#20ce41] focus:border-transparent transition-all outline-none"
                 placeholder="0776 000 000"
                 required
               />
             </div>
             <div>
-              <label htmlFor="region" className="block text-sm font-semibold text-gray-700 mb-2">
+              <label htmlFor="region" className="block text-sm font-semibold text-gray-700 mb-1.5">
                 Region / City
               </label>
               <select
                 id="region"
                 value={region}
                 onChange={(e) => setRegion(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#20ce41] focus:border-transparent transition-all outline-none bg-white"
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#20ce41] focus:border-transparent transition-all outline-none bg-white"
               >
                 {UGANDA_REGIONS.map((r) => (
                   <option key={r.name} value={r.name}>
@@ -110,7 +238,7 @@ export default function RegistrationForm() {
             </div>
           </div>
           <div>
-            <label htmlFor="password" className="block text-sm font-semibold text-gray-700 mb-2">
+            <label htmlFor="password" className="block text-sm font-semibold text-gray-700 mb-1.5">
               Password
             </label>
             <input
@@ -118,13 +246,17 @@ export default function RegistrationForm() {
               id="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#20ce41] focus:border-transparent transition-all outline-none"
+              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#20ce41] focus:border-transparent transition-all outline-none"
               placeholder="••••••••"
               required
+              minLength={6}
             />
           </div>
           <div>
-            <label htmlFor="confirmPassword" className="block text-sm font-semibold text-gray-700 mb-2">
+            <label
+              htmlFor="confirmPassword"
+              className="block text-sm font-semibold text-gray-700 mb-1.5"
+            >
               Confirm Password
             </label>
             <input
@@ -132,9 +264,10 @@ export default function RegistrationForm() {
               id="confirmPassword"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#20ce41] focus:border-transparent transition-all outline-none"
+              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#20ce41] focus:border-transparent transition-all outline-none"
               placeholder="••••••••"
               required
+              minLength={6}
             />
           </div>
 
@@ -147,8 +280,8 @@ export default function RegistrationForm() {
           </button>
         </form>
 
-        <div className="mt-8 text-center">
-          <p className="text-gray-600">
+        <div className="mt-6 text-center">
+          <p className="text-gray-600 text-sm">
             Already have an account?{' '}
             <Link to="/login" className="text-[#20ce41] font-bold hover:underline">
               Log In

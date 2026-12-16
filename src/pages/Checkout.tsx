@@ -31,6 +31,9 @@ interface PlacedOrder {
   deliverySummary: string;
   paymentLabel: string;
   paymentStatus: 'paid' | 'unpaid';
+  paymentReference?: string;
+  momoMessage?: string;
+  momoError?: string;
   subtotal: number;
   deliveryFee: number;
   total: number;
@@ -67,6 +70,8 @@ export default function Checkout() {
 
   // Order Confirmation State
   const [placedOrder, setPlacedOrder] = useState<PlacedOrder | null>(null);
+  const [submittingOrder, setSubmittingOrder] = useState(false);
+  const [checkingPayment, setCheckingPayment] = useState(false);
 
   const selectedRegion = useMemo(
     () => UGANDA_REGIONS.find((r) => r.name === regionName) || UGANDA_REGIONS[0],
@@ -107,30 +112,20 @@ export default function Checkout() {
 
   const handleConfirmOrder = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmittingOrder(true);
     const orderNumber = `HP-UG-${Math.floor(100000 + Math.random() * 900000)}`;
     const deliverySummary =
       deliveryMethod === 'pickup'
         ? `Pickup Station: ${selectedStation.name} (${selectedStation.address})`
         : `Door Delivery: ${address}, ${selectedRegion.name}`;
 
-    const paymentStatus: 'paid' | 'unpaid' =
-      paymentMethod === 'pay_on_delivery' ? 'unpaid' : 'paid';
+    const isMobileMoney = paymentMethod === 'mtn_momo' || paymentMethod === 'airtel_money';
+    let paymentStatus: 'paid' | 'unpaid' = paymentMethod === 'card' ? 'paid' : 'unpaid';
+    let paymentReference = '';
+    let momoMessage = '';
+    let momoError = '';
 
-    const summary: PlacedOrder = {
-      orderNumber,
-      customerName: fullName,
-      phone,
-      region: selectedRegion.name,
-      deliverySummary,
-      paymentLabel: paymentLabels[paymentMethod],
-      paymentStatus,
-      subtotal: cartSubtotal,
-      deliveryFee,
-      total: grandTotal,
-      items: cartItems.map((i) => ({ name: i.name, quantity: i.quantity, price: i.price })),
-    };
-
-    // Persist order to Coolify SQLite backend when available
+    // 1. Save order to Coolify SQLite backend
     try {
       await fetch(`${API_BASE_URL}/api/orders`, {
         method: 'POST',
@@ -161,11 +156,94 @@ export default function Checkout() {
       // Keep checkout flow smooth even if backend is offline
     }
 
-    // Trigger immediate WhatsApp order alert to +256 765 458 906
+    // 2. If MTN Mobile Money or Airtel Money, trigger LIVE LapterPay USSD Push to HAPA sub-account
+    if (isMobileMoney) {
+      try {
+        const payRes = await fetch(`${API_BASE_URL}/api/payments/lapter/collect`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            orderNumber,
+            amount: grandTotal,
+            phone: momoPhone || phone,
+            paymentMethod,
+            description: `HAPA Order ${orderNumber}`,
+          }),
+        });
+        const payData = await payRes.json();
+        if (payRes.ok && payData.success) {
+          paymentReference = payData.reference || '';
+          momoMessage = payData.message || 'USSD PIN prompt sent to your phone!';
+          if (payData.isPaid) paymentStatus = 'paid';
+        } else {
+          momoError = payData.message || 'Could not send USSD prompt right now.';
+        }
+      } catch {
+        momoError = 'Could not reach payment server. You can still confirm via WhatsApp.';
+      }
+    }
+
+    const summary: PlacedOrder = {
+      orderNumber,
+      customerName: fullName,
+      phone,
+      region: selectedRegion.name,
+      deliverySummary,
+      paymentLabel: paymentLabels[paymentMethod],
+      paymentStatus,
+      paymentReference,
+      momoMessage,
+      momoError,
+      subtotal: cartSubtotal,
+      deliveryFee,
+      total: grandTotal,
+      items: cartItems.map((i) => ({ name: i.name, quantity: i.quantity, price: i.price })),
+    };
+
+    // 3. Trigger immediate WhatsApp order alert to +256 765 458 906
     window.open(buildWhatsAppUrl(summary), '_blank', 'noopener,noreferrer');
 
+    setSubmittingOrder(false);
     setPlacedOrder(summary);
     clearCart();
+  };
+
+  const handleCheckPaymentStatus = async () => {
+    if (!placedOrder?.paymentReference) return;
+    setCheckingPayment(true);
+    try {
+      const res = await fetch(
+        `${API_BASE_URL}/api/payments/lapter/status/${encodeURIComponent(
+          placedOrder.paymentReference
+        )}`
+      );
+      const data = await res.json();
+      if (data.isPaid) {
+        setPlacedOrder((prev) =>
+          prev
+            ? {
+                ...prev,
+                paymentStatus: 'paid',
+                momoMessage: 'Payment confirmed! Thank you for paying with Mobile Money.',
+                momoError: '',
+              }
+            : prev
+        );
+      } else {
+        setPlacedOrder((prev) =>
+          prev
+            ? {
+                ...prev,
+                momoMessage: `Current status: ${data.status || 'pending'}. Please complete the USSD PIN prompt on your phone and check again.`,
+              }
+            : prev
+        );
+      }
+    } catch {
+      // ignore transient errors
+    } finally {
+      setCheckingPayment(false);
+    }
   };
 
   const buildWhatsAppUrl = (order: PlacedOrder) => {
@@ -208,6 +286,47 @@ export default function Checkout() {
           </div>
 
           <div className="p-6 space-y-5 text-sm">
+            {/* Live LapterPay Mobile Money USSD Status Card */}
+            {(placedOrder.momoMessage || placedOrder.momoError) && (
+              <div
+                className={`p-4 rounded-lg border text-xs sm:text-sm ${
+                  placedOrder.paymentStatus === 'paid'
+                    ? 'bg-green-50 border-green-200 text-[#158029]'
+                    : placedOrder.momoError
+                    ? 'bg-amber-50 border-amber-200 text-amber-800'
+                    : 'bg-blue-50 border-blue-200 text-[#150089]'
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="font-extrabold">
+                      {placedOrder.paymentStatus === 'paid'
+                        ? '✅ Mobile Money Payment Confirmed'
+                        : placedOrder.momoError
+                        ? '⚠️ Mobile Money Prompt Notice'
+                        : '📱 Mobile Money USSD Prompt Sent'}
+                    </p>
+                    <p className="mt-1">{placedOrder.momoError || placedOrder.momoMessage}</p>
+                    {placedOrder.paymentReference && (
+                      <p className="text-[11px] opacity-80 mt-1">
+                        Transaction Ref: <strong>{placedOrder.paymentReference}</strong>
+                      </p>
+                    )}
+                  </div>
+                  {placedOrder.paymentReference && placedOrder.paymentStatus !== 'paid' && (
+                    <button
+                      type="button"
+                      onClick={handleCheckPaymentStatus}
+                      disabled={checkingPayment}
+                      className="bg-[#150089] hover:bg-[#0f0066] text-white text-xs font-bold px-4 py-2 rounded-md shrink-0 disabled:opacity-60"
+                    >
+                      {checkingPayment ? 'Checking...' : 'Check Payment Status'}
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-gray-50 p-4 rounded-md border border-gray-100">
               <div>
                 <p className="text-xs font-bold uppercase text-gray-400">Customer</p>
@@ -740,9 +859,12 @@ export default function Checkout() {
                 <div className="pt-3">
                   <button
                     type="submit"
-                    className="w-full bg-[#20ce41] hover:bg-[#1ab338] text-white font-extrabold text-sm py-3.5 rounded-md shadow-md uppercase tracking-wide transition-colors"
+                    disabled={submittingOrder}
+                    className="w-full bg-[#20ce41] hover:bg-[#1ab338] text-white font-extrabold text-sm py-3.5 rounded-md shadow-md uppercase tracking-wide transition-colors disabled:opacity-70"
                   >
-                    Confirm Order ({formatUGX(grandTotal)})
+                    {submittingOrder
+                      ? 'Sending Payment Prompt...'
+                      : `Confirm Order (${formatUGX(grandTotal)})`}
                   </button>
                 </div>
               </form>

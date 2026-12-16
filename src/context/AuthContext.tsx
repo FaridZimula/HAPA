@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import { API_BASE_URL } from '../utils/api';
 
-interface User {
+export interface User {
   id?: string;
   email: string;
   name?: string;
@@ -9,19 +9,32 @@ interface User {
   phone?: string;
   region?: string;
   role?: 'user' | 'admin';
+  emailVerified?: boolean;
+  avatar?: string;
+}
+
+interface RegisterResult {
+  user: User;
+  emailSent?: boolean;
+  demoCode?: string;
 }
 
 interface AuthContextType {
   isAuthenticated: boolean;
   user: User | null;
   login: (email: string, password: string) => Promise<void>;
+  googleLogin: (credential: string) => Promise<void>;
   register: (
     email: string,
     password: string,
     name?: string,
     phone?: string,
     region?: string
-  ) => Promise<void>;
+  ) => Promise<RegisterResult>;
+  verifyEmail: (email: string, code: string) => Promise<void>;
+  resendVerification: (email: string) => Promise<{ emailSent?: boolean; demoCode?: string }>;
+  forgotPassword: (email: string) => Promise<{ message: string; emailSent?: boolean; demoCode?: string }>;
+  resetPassword: (email: string, code: string, newPassword: string) => Promise<string>;
   logout: () => void;
   loading: boolean;
 }
@@ -43,6 +56,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setLoading(false);
   }, []);
 
+  const persistSession = (token: string, nextUser: User) => {
+    localStorage.setItem('token', token);
+    localStorage.setItem('user', JSON.stringify(nextUser));
+    setUser(nextUser);
+  };
+
   const login = async (email: string, password: string) => {
     const res = await fetch(`${API_URL}/login`, {
       method: 'POST',
@@ -52,10 +71,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     const data = await res.json();
     if (!res.ok) throw new Error(data.message || 'Login failed');
+    persistSession(data.token, data.user);
+  };
 
-    localStorage.setItem('token', data.token);
-    localStorage.setItem('user', JSON.stringify(data.user));
-    setUser(data.user);
+  const googleLogin = async (credential: string) => {
+    const res = await fetch(`${API_URL}/google`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ credential }),
+    });
+
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || 'Google Sign-In failed');
+    persistSession(data.token, data.user);
   };
 
   const register = async (
@@ -64,7 +92,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     name?: string,
     phone?: string,
     region?: string
-  ) => {
+  ): Promise<RegisterResult> => {
     const res = await fetch(`${API_URL}/register`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -73,10 +101,55 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     const data = await res.json();
     if (!res.ok) throw new Error(data.message || 'Registration failed');
+    persistSession(data.token, data.user);
+    return { user: data.user, emailSent: data.emailSent, demoCode: data.demoCode };
+  };
 
-    localStorage.setItem('token', data.token);
-    localStorage.setItem('user', JSON.stringify(data.user));
-    setUser(data.user);
+  const verifyEmail = async (email: string, code: string) => {
+    const res = await fetch(`${API_URL}/verify-email`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, code }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || 'Verification failed');
+    if (data.user) {
+      localStorage.setItem('user', JSON.stringify(data.user));
+      setUser(data.user);
+    }
+  };
+
+  const resendVerification = async (email: string) => {
+    const res = await fetch(`${API_URL}/resend-verification`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || 'Could not resend code');
+    return { emailSent: data.emailSent, demoCode: data.demoCode };
+  };
+
+  const forgotPassword = async (email: string) => {
+    const res = await fetch(`${API_URL}/forgot-password`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || 'Could not send reset code');
+    return { message: data.message, emailSent: data.emailSent, demoCode: data.demoCode };
+  };
+
+  const resetPassword = async (email: string, code: string, newPassword: string) => {
+    const res = await fetch(`${API_URL}/reset-password`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, code, newPassword }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || 'Could not reset password');
+    return data.message;
   };
 
   const logout = () => {
@@ -91,9 +164,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isAuthenticated: !!user,
         user,
         login,
+        googleLogin,
         register,
+        verifyEmail,
+        resendVerification,
+        forgotPassword,
+        resetPassword,
         logout,
-        loading
+        loading,
       }}
     >
       {!loading && children}
