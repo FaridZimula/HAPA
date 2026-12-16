@@ -38,7 +38,7 @@ export default function Footer() {
           {/* Newsletter Form */}
           <div className="lg:col-span-6">
             <h3 className="text-sm font-bold uppercase tracking-wide">
-              New to Pure Essence Uganda?
+              New to HAPA Uganda?
             </h3>
             <p className="text-xs text-white/75 mt-1 mb-3">
               Subscribe to our newsletter to get updates on daily Flash Sales &amp; exclusive UGX vouchers!
@@ -152,10 +152,10 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: About Pure Essence */}
+          {/* Column 3: About HAPA */}
           <div>
             <h4 className="font-bold uppercase tracking-wider text-white mb-3 text-xs">
-              About Pure Essence
+              About HAPA
             </h4>
             <ul className="space-y-2 text-white/80">
               <li>
@@ -232,7 +232,7 @@ export default function Footer() {
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-[#20ce41]" />
             <span>
-              <strong className="text-[#20ce41]">© Pure Essence Uganda</strong> — 100% Authentic Products Guaranteed.
+              <strong className="text-[#20ce41]">© HAPA Uganda</strong> — 100% Authentic Products Guaranteed.
             </span>
           </div>
           <div>

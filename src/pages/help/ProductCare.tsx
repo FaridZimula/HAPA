@@ -15,7 +15,7 @@ export default function ProductCare() {
           ← Back to Help
         </Link>
         <h1 className="text-3xl font-bold text-[#150089] mb-4">Product Care Guide</h1>
-        <p className="text-gray-600">Learn how to properly store and use your Pure Essence products for best results.</p>
+        <p className="text-gray-600">Learn how to properly store and use your HAPA products for best results.</p>
       </motion.div>
 
       <div className="space-y-8">
@@ -168,7 +168,7 @@ export default function ProductCare() {
               Ask an Expert
             </a>
             <a
-              href="mailto:skincare@puressence.com"
+              href="mailto:support@hapa.ug"
               className="border border-white text-white px-6 py-2 rounded-full font-semibold hover:bg-white hover:text-[#150089] transition-colors text-center"
             >
               Email Questions

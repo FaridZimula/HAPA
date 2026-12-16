@@ -70,7 +70,7 @@ export default function Returns() {
               <div className="bg-[#20ce41] text-white rounded-full w-8 h-8 flex items-center justify-center mr-4 mt-1">1</div>
               <div>
                 <h3 className="font-semibold">Contact Customer Service</h3>
-                <p className="text-gray-600">WhatsApp us at +256 754 507 334 or email support@puressence.com</p>
+                <p className="text-gray-600">WhatsApp us at +256 765 458 906 or email support@hapa.ug</p>
               </div>
             </div>
             <div className="flex items-start">
@@ -141,7 +141,7 @@ export default function Returns() {
               Start Return Process
             </a>
             <a
-              href="mailto:support@puressence.com"
+              href="mailto:support@hapa.ug"
               className="border border-white text-white px-6 py-2 rounded-full font-semibold hover:bg-white hover:text-[#150089] transition-colors text-center"
             >
               Email Support

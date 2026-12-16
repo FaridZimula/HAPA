@@ -39,9 +39,9 @@ const contactMethods = [
     icon: <Mail className="w-6 h-6" />,
     title: "Email Us",
     description: "Response within 24 hours",
-    contact: "support@puressence.com",
+    contact: "support@hapa.ug",
     bgColor: "bg-[#20ce41]",
-    link: "mailto:support@puressence.com"
+    link: "mailto:support@hapa.ug"
   },
   {
     icon: <MessageCircle className="w-6 h-6" />,
@@ -102,12 +102,12 @@ export default function Help() {
               "@type": "ListItem",
               "position": 1,
               "name": "Home",
-              "item": "https://pureesssense.com/"
+              "item": "https://hapa.ug/"
             }, {
               "@type": "ListItem",
               "position": 2,
               "name": "Help & Support",
-              "item": "https://pureesssense.com/help"
+              "item": "https://hapa.ug/help"
             }]
           })
         }}

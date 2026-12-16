@@ -155,7 +155,7 @@ export default function Payments() {
               WhatsApp Support
             </a>
             <a
-              href="mailto:payments@puressence.com"
+              href="mailto:payments@hapa.ug"
               className="border border-white text-white px-6 py-2 rounded-full font-semibold hover:bg-white hover:text-[#20ce41] transition-colors text-center"
             >
               Email Support

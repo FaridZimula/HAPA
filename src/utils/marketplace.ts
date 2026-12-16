@@ -158,7 +158,7 @@ export function extractBrand(product: Product): string {
     }
   }
   const firstWords = product.name.split(' ').slice(0, 2).join(' ').trim();
-  return firstWords || 'Pure Essence';
+  return firstWords || 'HAPA';
 }
 
 export function isValidProduct(p: Product): boolean {

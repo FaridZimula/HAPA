@@ -16,12 +16,12 @@ export default function Contact() {
               "@type": "ListItem",
               "position": 1,
               "name": "Home",
-              "item": "https://pureesssense.com/"
+              "item": "https://hapa.ug/"
             }, {
               "@type": "ListItem",
               "position": 2,
               "name": "Contact Us",
-              "item": "https://pureesssense.com/contact"
+              "item": "https://hapa.ug/contact"
             }]
           })
         }}
@@ -57,7 +57,7 @@ export default function Contact() {
           >
             <h2 className="text-3xl font-bold text-[#150089] mb-6">A Journey of Faith</h2>
             <p className="text-gray-600 mb-6">
-              Founded in 2014, Pure Essence began with a small group of beauty enthusiasts who
+              Founded in 2014, HAPA began with a small group of beauty enthusiasts who
               shared a vision of creating a welcoming community where people could experience
               natural beauty products and grow in their wellness journey.
             </p>
@@ -66,7 +66,7 @@ export default function Contact() {
                 <Mail className="h-6 w-6 text-[#20ce41] mr-4" />
                 <div>
                   <h3 className="font-semibold">Email</h3>
-                  <p className="text-gray-600">contact@puressence.com</p>
+                  <p className="text-gray-600">contact@hapa.ug</p>
                 </div>
               </div>
               <div className="flex items-center">

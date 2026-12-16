@@ -517,7 +517,7 @@ export default function Navbar() {
           />
           <div className="relative w-72 max-w-[82vw] bg-white h-full overflow-y-auto shadow-2xl flex flex-col z-10">
             <div className="bg-[#150089] text-white px-4 py-4 flex items-center justify-between">
-              <span className="font-extrabold tracking-tight text-base">PURE ESSENCE UG</span>
+              <span className="font-extrabold tracking-tight text-base">HAPA UGANDA</span>
               <button
                 onClick={() => setIsMobileDrawerOpen(false)}
                 className="p-1 rounded hover:bg-white/10"

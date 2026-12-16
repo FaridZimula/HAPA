@@ -97,15 +97,31 @@ export default function LoginForm() {
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-3 gap-3">
-          <button className="flex justify-center items-center py-2.5 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors">
-            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/smartlock/icon_google.svg" className="w-5 h-5" alt="Google" />
-          </button>
-          <button className="flex justify-center items-center py-2.5 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors">
-            <svg className="w-5 h-5 text-[#1877F2]" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg>
-          </button>
-          <button className="flex justify-center items-center py-2.5 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors">
-            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.05 20.28c-.96.95-2.18 1.43-3.66 1.43-1.48 0-2.85-.48-3.81-1.43-1.04-1.01-1.57-2.3-1.57-4.14 0-1.84.53-3.13 1.57-4.14.96-.95 2.33-1.43 3.81-1.43 1.48 0 2.7.48 3.66 1.43 1.04 1.01 1.57 2.3 1.57 4.14 0 1.84-.53 3.13-1.57 4.14zM13.39 1.72c2.18 0 4.17.7 5.96 2.08l-2.18 2.18c-1.43-1.01-2.73-1.52-3.78-1.52-1.48 0-2.67.51-3.56 1.52-.89 1.01-1.34 2.21-1.34 3.59h-2.3c0-2.18.73-3.99 2.18-5.43 1.45-1.44 2.91-2.16 5.02-2.16V1.72z" /></svg>
+        <div className="mt-6">
+          <button
+            type="button"
+            onClick={() => setError('Google Sign-In will be activated once Google OAuth credentials are configured.')}
+            className="w-full flex items-center justify-center gap-3 py-3 px-4 border border-gray-300 rounded-xl bg-white hover:bg-gray-50 font-semibold text-sm text-gray-800 shadow-xs transition-colors"
+          >
+            <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="#4285F4"
+                d="M23.49 12.27c0-.79-.07-1.55-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64z"
+              />
+              <path
+                fill="#34A853"
+                d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.44 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.29v3.1A12 12 0 0 0 12 24z"
+              />
+              <path
+                fill="#FBBC05"
+                d="M5.29 14.29A7.2 7.2 0 0 1 4.91 12c0-.79.14-1.56.38-2.29V6.61H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.39l4-3.1z"
+              />
+              <path
+                fill="#EA4335"
+                d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.61l4 3.1C6.23 6.88 8.88 4.77 12 4.77z"
+              />
+            </svg>
+            <span>Sign In with Google</span>
           </button>
         </div>
 
@@ -113,7 +129,7 @@ export default function LoginForm() {
           <p className="text-gray-600">
             Don't have an account?{' '}
             <Link to="/register" className="text-[#20ce41] font-bold hover:underline">
-              Join Essence Now
+              Join HAPA Now
             </Link>
           </p>
         </div>
