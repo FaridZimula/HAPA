@@ -67,21 +67,21 @@ const promoBanners = [
   },
 ];
 
-const categoryIcons: Record<StoreCategory, React.ElementType> = {
-  Electronics: Tv,
-  Fashion: Shirt,
-  Computing: Laptop,
+const categoryIcons: Record<StoreCategory, string> = {
+  Electronics: 'fa-solid fa-tv',
+  Fashion: 'fa-solid fa-shirt',
+  Computing: 'fa-solid fa-laptop-code',
 };
 
 const quickShortcuts = [
-  { label: 'Flash Sales', icon: Zap, link: '/products?deal=flash', bg: 'bg-[#150089] text-[#20ce41]' },
-  { label: 'Electronics', icon: Tv, link: '/products?category=Electronics', bg: 'bg-[#20ce41] text-white' },
-  { label: 'Fashion', icon: Shirt, link: '/products?category=Fashion', bg: 'bg-[#150089] text-white' },
-  { label: 'Computing', icon: Laptop, link: '/products?category=Computing', bg: 'bg-emerald-600 text-white' },
-  { label: 'Express 24h', icon: Truck, link: '/products?express=true', bg: 'bg-indigo-900 text-[#20ce41]' },
-  { label: 'Clearance', icon: Tag, link: '/products?discount=30', bg: 'bg-[#20ce41] text-white' },
-  { label: 'Under 150K', icon: Gift, link: '/products?maxPrice=150000', bg: 'bg-[#150089] text-white' },
-  { label: 'Pickup Hubs', icon: MapPin, link: '/help/shipping', bg: 'bg-emerald-700 text-white' },
+  { label: 'Flash Sales', icon: 'fa-solid fa-bolt-lightning', link: '/products?deal=flash', bg: 'bg-[#150089] text-[#20ce41]' },
+  { label: 'Electronics', icon: 'fa-solid fa-headphones-simple', link: '/products?category=Electronics', bg: 'bg-[#20ce41] text-white' },
+  { label: 'Fashion', icon: 'fa-solid fa-bag-shopping', link: '/products?category=Fashion', bg: 'bg-[#150089] text-white' },
+  { label: 'Computing', icon: 'fa-solid fa-laptop-code', link: '/products?category=Computing', bg: 'bg-emerald-600 text-white' },
+  { label: 'Express 24h', icon: 'fa-solid fa-truck-fast', link: '/products?express=true', bg: 'bg-indigo-900 text-[#20ce41]' },
+  { label: 'Clearance', icon: 'fa-solid fa-tags', link: '/products?discount=30', bg: 'bg-[#20ce41] text-white' },
+  { label: 'Under 150K', icon: 'fa-solid fa-gift', link: '/products?maxPrice=150000', bg: 'bg-[#150089] text-white' },
+  { label: 'Fast Delivery', icon: 'fa-solid fa-truck-fast', link: '/help/shipping', bg: 'bg-emerald-700 text-white' },
 ];
 
 export default function Home() {
@@ -179,15 +179,15 @@ export default function Home() {
         <aside className="hidden lg:flex lg:col-span-3 bg-white rounded-md shadow-sm border border-gray-200 py-3 flex-col justify-between">
           <div className="divide-y divide-gray-100">
             {STORE_CATEGORIES.map((cat) => {
-              const Icon = categoryIcons[cat];
+              const iconClass = categoryIcons[cat];
               return (
                 <div key={cat} className="px-3.5 py-2.5 first:pt-1">
                   <Link
                     to={`/products?category=${encodeURIComponent(cat)}`}
                     className="flex items-center justify-between text-sm font-extrabold text-[#150089] hover:text-[#20ce41] transition-colors group"
                   >
-                    <span className="flex items-center gap-2">
-                      <Icon className="w-4 h-4 text-[#20ce41] shrink-0" />
+                    <span className="flex items-center gap-2.5">
+                      <i className={`${iconClass} text-[#20ce41] text-sm w-4 text-center`} />
                       <span>{cat}</span>
                     </span>
                     <ChevronRight className="w-4 h-4 text-gray-300 group-hover:text-[#20ce41]" />
@@ -289,26 +289,26 @@ export default function Home() {
         <div className="hidden lg:flex lg:col-span-3 flex-col gap-4">
           <div className="bg-white rounded-md shadow-sm border border-gray-200 p-4 space-y-3.5 flex-1 flex flex-col justify-center">
             <a
-              href="tel:+256776203930"
+              href="tel:+256765458906"
               className="flex items-center gap-3 group hover:bg-gray-50 p-1.5 rounded-md transition-colors"
             >
               <div className="w-9 h-9 rounded-full bg-[#150089]/10 text-[#150089] flex items-center justify-center shrink-0 group-hover:bg-[#150089] group-hover:text-white transition-colors">
-                <Phone className="w-4 h-4" />
+                <i className="fa-solid fa-phone-volume text-sm" />
               </div>
               <div>
                 <p className="text-xs font-extrabold text-gray-800 uppercase">Call to Order</p>
-                <p className="text-xs text-gray-500">0776 203 930</p>
+                <p className="text-xs text-gray-500">0765 458 906</p>
               </div>
             </a>
 
             <a
-              href="https://wa.me/256754507334"
+              href="https://wa.me/256765458906"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 group hover:bg-gray-50 p-1.5 rounded-md transition-colors"
             >
               <div className="w-9 h-9 rounded-full bg-[#20ce41]/15 text-[#20ce41] flex items-center justify-center shrink-0 group-hover:bg-[#20ce41] group-hover:text-white transition-colors">
-                <MessageCircle className="w-4 h-4" />
+                <i className="fa-brands fa-whatsapp text-base" />
               </div>
               <div>
                 <p className="text-xs font-extrabold text-gray-800 uppercase">Order on WhatsApp</p>
@@ -321,10 +321,10 @@ export default function Home() {
               className="flex items-center gap-3 group hover:bg-gray-50 p-1.5 rounded-md transition-colors"
             >
               <div className="w-9 h-9 rounded-full bg-[#150089]/10 text-[#150089] flex items-center justify-center shrink-0 group-hover:bg-[#150089] group-hover:text-white transition-colors">
-                <MapPin className="w-4 h-4" />
+                <i className="fa-solid fa-store text-sm" />
               </div>
               <div>
-                <p className="text-xs font-extrabold text-gray-800 uppercase">Pickup Stations</p>
+                <p className="text-xs font-extrabold text-gray-800 uppercase">Nationwide Delivery</p>
                 <p className="text-xs text-gray-500">Kampala, Entebbe &amp; Upcountry</p>
               </div>
             </Link>
@@ -355,25 +355,22 @@ export default function Home() {
       {/* 2. QUICK SHORTCUT ICON BAR */}
       <section className="bg-white rounded-md shadow-sm border border-gray-200 p-3 sm:p-4">
         <div className="grid grid-cols-4 sm:grid-cols-8 gap-2 sm:gap-4">
-          {quickShortcuts.map((item) => {
-            const Icon = item.icon;
-            return (
+          {quickShortcuts.map((item) => (
               <Link
                 key={item.label}
                 to={item.link}
                 className="flex flex-col items-center text-center group"
               >
                 <div
-                  className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full ${item.bg} flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform`}
+                  className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full ${item.bg} flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform`}
                 >
-                  <Icon className="w-5 h-5" />
+                  <i className={`${item.icon} text-base sm:text-lg`} />
                 </div>
                 <span className="text-[11px] sm:text-xs font-semibold text-gray-700 group-hover:text-[#150089] mt-1.5 line-clamp-1">
                   {item.label}
                 </span>
               </Link>
-            );
-          })}
+          ))}
         </div>
       </section>
 
@@ -465,7 +462,7 @@ export default function Home() {
 
         <div className="p-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
           {categoryTiles.map((tile) => {
-            const Icon = categoryIcons[tile.category];
+            const iconClass = categoryIcons[tile.category];
             return (
               <Link
                 key={tile.category}
@@ -480,8 +477,8 @@ export default function Home() {
                   />
                 </div>
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 text-[#150089] group-hover:text-[#20ce41] transition-colors">
-                    <Icon className="w-4 h-4 shrink-0" />
+                  <div className="flex items-center gap-2 text-[#150089] group-hover:text-[#20ce41] transition-colors">
+                    <i className={`${iconClass} text-sm`} />
                     <h3 className="text-base font-extrabold">{tile.category}</h3>
                   </div>
                   <p className="text-xs text-gray-500 mt-0.5">{tile.count} products available</p>
@@ -590,21 +587,27 @@ export default function Home() {
       <section className="bg-white rounded-md shadow-sm border border-gray-200 p-5 sm:p-6 space-y-4 text-gray-600 text-xs sm:text-sm leading-relaxed">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pb-4 border-b border-gray-100">
           <div className="flex items-center gap-3">
-            <ShieldCheck className="w-8 h-8 text-[#20ce41] shrink-0" />
+            <div className="w-10 h-10 rounded-full bg-[#20ce41]/15 text-[#20ce41] flex items-center justify-center shrink-0">
+              <i className="fa-solid fa-shield-halved text-lg" />
+            </div>
             <div>
               <p className="font-bold text-gray-900 text-sm">100% Genuine Products</p>
               <p className="text-xs text-gray-500">Official Electronics, Fashion &amp; Computing brands</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <Truck className="w-8 h-8 text-[#150089] shrink-0" />
+            <div className="w-10 h-10 rounded-full bg-[#150089]/10 text-[#150089] flex items-center justify-center shrink-0">
+              <i className="fa-solid fa-truck-fast text-lg" />
+            </div>
             <div>
               <p className="font-bold text-gray-900 text-sm">Nationwide Uganda Delivery</p>
-              <p className="text-xs text-gray-500">Kampala Express &amp; Upcountry Pickup Hubs</p>
+              <p className="text-xs text-gray-500">Kampala Express &amp; Upcountry Door Delivery</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <Award className="w-8 h-8 text-[#20ce41] shrink-0" />
+            <div className="w-10 h-10 rounded-full bg-[#20ce41]/15 text-[#20ce41] flex items-center justify-center shrink-0">
+              <i className="fa-solid fa-mobile-screen-button text-lg" />
+            </div>
             <div>
               <p className="font-bold text-gray-900 text-sm">Flexible UGX Payments</p>
               <p className="text-xs text-gray-500">MTN MoMo, Airtel Money &amp; Cash on Delivery</p>
@@ -619,8 +622,8 @@ export default function Home() {
           Discover top deals across <strong>Electronics</strong> (Smart TVs, Bluetooth speakers, headphones,
           smartwatches &amp; cameras), <strong>Fashion</strong> (sneakers, watches, bags, jackets &amp; apparel),
           and <strong>Computing</strong> (HP, Dell, Lenovo &amp; Apple laptops, monitors, SSDs &amp; accessories)
-          — all priced in <strong>Ugandan Shillings (UGX)</strong>. Enjoy daily Flash Sales, convenient Pickup
-          Stations across Kampala, Entebbe, Jinja, Mbarara, Gulu, and Mbale, or fast Doorstep Delivery with
+          — all priced in <strong>Ugandan Shillings (UGX)</strong>. Enjoy daily Flash Sales and fast Doorstep Delivery
+          across Kampala, Entebbe, Jinja, Mbarara, Gulu, and Mbale with
           MTN Mobile Money, Airtel Money, and Pay-on-Delivery.
         </p>
       </section>

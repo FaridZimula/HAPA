@@ -76,14 +76,14 @@ export default function Footer() {
             <p className="text-xs text-white/80 mt-1">Instant support &amp; same-day Kampala dispatch</p>
             <div className="mt-2.5 flex flex-wrap gap-2">
               <a
-                href="tel:+256776203930"
+                href="tel:+256765458906"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold bg-white/10 hover:bg-[#20ce41] px-3 py-1.5 rounded transition-colors"
               >
                 <Phone className="w-3.5 h-3.5" />
-                0776 203 930
+                0765 458 906
               </a>
               <a
-                href="https://wa.me/256754507334"
+                href="https://wa.me/256765458906"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold bg-[#20ce41] hover:bg-[#1ab338] px-3 py-1.5 rounded transition-colors"
@@ -117,7 +117,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/help/shipping" className="hover:text-[#20ce41] hover:underline">
-                  Delivery Timelines &amp; Pickup Stations
+                  Delivery Timelines &amp; Zones
                 </Link>
               </li>
               <li>
@@ -207,20 +207,20 @@ export default function Footer() {
             </h4>
             <div className="flex items-center gap-2.5">
               {[
-                { Icon: Facebook, href: '#', name: 'Facebook' },
-                { Icon: Twitter, href: '#', name: 'Twitter' },
-                { Icon: MessageCircle, href: 'https://wa.me/256754507334', name: 'WhatsApp' },
-                { Icon: TikTokIcon, href: '#', name: 'TikTok' },
-              ].map(({ Icon, href, name }, idx) => (
+                { icon: 'fa-brands fa-facebook-f', href: '#', name: 'Facebook' },
+                { icon: 'fa-brands fa-x-twitter', href: '#', name: 'X / Twitter' },
+                { icon: 'fa-brands fa-whatsapp', href: 'https://wa.me/256765458906', name: 'WhatsApp' },
+                { icon: 'fa-brands fa-tiktok', href: '#', name: 'TikTok' },
+              ].map(({ icon, href, name }, idx) => (
                 <a
                   key={idx}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={name}
-                  className="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center hover:bg-[#20ce41] hover:border-[#20ce41] transition-colors"
+                  className="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center hover:bg-[#20ce41] hover:border-[#20ce41] transition-colors text-sm"
                 >
-                  <Icon className="w-4 h-4" />
+                  <i className={icon} />
                 </a>
               ))}
             </div>

@@ -37,8 +37,8 @@ export default function Cart() {
     [catalog]
   );
 
-  const amountRemainingForFreePickup = Math.max(0, FREE_DELIVERY_THRESHOLD - cartSubtotal);
-  const freePickupProgress = Math.min(100, Math.round((cartSubtotal / FREE_DELIVERY_THRESHOLD) * 100));
+  const amountRemainingForFreeDelivery = Math.max(0, FREE_DELIVERY_THRESHOLD - cartSubtotal);
+  const freeDeliveryProgress = Math.min(100, Math.round((cartSubtotal / FREE_DELIVERY_THRESHOLD) * 100));
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 py-5 space-y-6">
@@ -203,23 +203,23 @@ export default function Cart() {
                   </span>
                 </div>
 
-                {/* Free Pickup Station Progress */}
+                {/* Free Door Delivery Progress */}
                 <div className="bg-gray-50 rounded-md p-3 border border-gray-100 text-xs">
-                  {amountRemainingForFreePickup === 0 ? (
+                  {amountRemainingForFreeDelivery === 0 ? (
                     <p className="text-[#158029] font-bold flex items-center gap-1.5">
                       <Truck className="w-4 h-4 shrink-0" />
-                      Your order qualifies for FREE Pickup Station delivery!
+                      Your order qualifies for FREE Door Delivery!
                     </p>
                   ) : (
                     <>
                       <p className="text-gray-600 mb-1.5">
-                        Add <strong className="text-[#150089]">{formatUGX(amountRemainingForFreePickup)}</strong>{' '}
-                        more for <strong>FREE Pickup Station</strong> delivery!
+                        Add <strong className="text-[#150089]">{formatUGX(amountRemainingForFreeDelivery)}</strong>{' '}
+                        more for <strong>FREE Door Delivery</strong>!
                       </p>
                       <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
                         <div
                           className="h-full bg-[#20ce41] rounded-full transition-all"
-                          style={{ width: `${freePickupProgress}%` }}
+                          style={{ width: `${freeDeliveryProgress}%` }}
                         />
                       </div>
                     </>
@@ -227,7 +227,7 @@ export default function Cart() {
                 </div>
 
                 <p className="text-[11px] text-gray-500">
-                  Delivery fees are calculated at checkout based on your Uganda location &amp; pickup option.
+                  Delivery fees are calculated at checkout based on your Uganda delivery location.
                 </p>
 
                 <Link

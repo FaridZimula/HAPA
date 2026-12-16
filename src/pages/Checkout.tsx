@@ -60,9 +60,8 @@ export default function Checkout() {
   const [regionName, setRegionName] = useState(UGANDA_REGIONS[0].name);
   const [address, setAddress] = useState('');
 
-  // Step 2: Delivery Details
-  const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>('pickup');
-  const [selectedStationIndex, setSelectedStationIndex] = useState(0);
+  // Step 2: Delivery Details (Door Delivery across Uganda)
+  const deliveryMethod = 'door' as const;
 
   // Step 3: Payment Method
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('mtn_momo');
@@ -78,15 +77,10 @@ export default function Checkout() {
     [regionName]
   );
 
-  const selectedStation =
-    selectedRegion.pickupStations[selectedStationIndex] || selectedRegion.pickupStations[0];
-
   const deliveryFee = useMemo(() => {
-    if (deliveryMethod === 'pickup') {
-      return cartSubtotal >= FREE_DELIVERY_THRESHOLD ? 0 : selectedRegion.pickupFee;
-    }
+    if (cartSubtotal <= 1000 || cartSubtotal >= FREE_DELIVERY_THRESHOLD) return 0;
     return selectedRegion.doorFee;
-  }, [deliveryMethod, cartSubtotal, selectedRegion]);
+  }, [cartSubtotal, selectedRegion]);
 
   const grandTotal = cartSubtotal + deliveryFee;
 
@@ -114,10 +108,7 @@ export default function Checkout() {
     e.preventDefault();
     setSubmittingOrder(true);
     const orderNumber = `HP-UG-${Math.floor(100000 + Math.random() * 900000)}`;
-    const deliverySummary =
-      deliveryMethod === 'pickup'
-        ? `Pickup Station: ${selectedStation.name} (${selectedStation.address})`
-        : `Door Delivery: ${address}, ${selectedRegion.name}`;
+    const deliverySummary = `Door Delivery: ${address}, ${selectedRegion.name}`;
 
     const isMobileMoney = paymentMethod === 'mtn_momo' || paymentMethod === 'airtel_money';
     let paymentStatus: 'paid' | 'unpaid' = paymentMethod === 'card' ? 'paid' : 'unpaid';
@@ -482,7 +473,7 @@ export default function Checkout() {
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="e.g. 0776 203 930"
+                      placeholder="e.g. 0765 458 906"
                       className="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:border-[#150089]"
                     />
                   </div>
@@ -505,10 +496,7 @@ export default function Checkout() {
                     </label>
                     <select
                       value={regionName}
-                      onChange={(e) => {
-                        setRegionName(e.target.value);
-                        setSelectedStationIndex(0);
-                      }}
+                      onChange={(e) => setRegionName(e.target.value)}
                       className="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:border-[#150089] bg-white"
                     >
                       {UGANDA_REGIONS.map((r) => (
@@ -551,7 +539,7 @@ export default function Checkout() {
             ) : null}
           </div>
 
-          {/* STEP 2: DELIVERY DETAILS (PICKUP STATION VS DOOR DELIVERY) */}
+          {/* STEP 2: DELIVERY DETAILS (DOOR DELIVERY) */}
           <div className="bg-white rounded-md shadow-sm border border-gray-200 overflow-hidden">
             <div className="px-4 sm:px-5 py-3.5 border-b border-gray-200 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
@@ -577,105 +565,25 @@ export default function Checkout() {
 
             {activeStep === 2 ? (
               <form onSubmit={handleSaveStep2} className="p-4 sm:p-5 space-y-4">
-                {/* Pickup Station Option */}
-                <label
-                  className={`block border rounded-md p-4 cursor-pointer transition-colors ${
-                    deliveryMethod === 'pickup'
-                      ? 'border-[#150089] bg-blue-50/30'
-                      : 'border-gray-200 hover:bg-gray-50'
-                  }`}
-                >
+                <div className="border border-[#150089] bg-blue-50/30 rounded-md p-4">
                   <div className="flex items-start gap-3">
-                    <input
-                      type="radio"
-                      name="deliveryMethod"
-                      checked={deliveryMethod === 'pickup'}
-                      onChange={() => setDeliveryMethod('pickup')}
-                      className="mt-1 text-[#20ce41] focus:ring-[#20ce41]"
-                    />
+                    <Truck className="w-5 h-5 text-[#20ce41] shrink-0 mt-0.5" />
                     <div className="flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold text-sm text-gray-900 flex items-center gap-1.5">
-                          <MapPin className="w-4 h-4 text-[#150089]" />
-                          Pick-up Station ({selectedRegion.name})
+                        <span className="font-bold text-sm text-gray-900">
+                          Door Delivery ({selectedRegion.name})
                         </span>
                         <span className="font-extrabold text-sm text-[#158029]">
-                          {cartSubtotal >= FREE_DELIVERY_THRESHOLD
-                            ? 'FREE'
-                            : formatUGX(selectedRegion.pickupFee)}
+                          {deliveryFee === 0 ? 'FREE' : formatUGX(deliveryFee)}
                         </span>
                       </div>
-                      <p className="text-xs text-gray-500 mt-1">
-                        {selectedRegion.deliveryTimeline}. Lower fees and flexible collection hours.
-                      </p>
-
-                      {deliveryMethod === 'pickup' && (
-                        <div className="mt-3 pt-3 border-t border-gray-200 space-y-2">
-                          <p className="text-[11px] font-bold uppercase text-gray-500">
-                            Select Pickup Station:
-                          </p>
-                          {selectedRegion.pickupStations.map((st, idx) => (
-                            <label
-                              key={st.name}
-                              className={`flex items-start gap-2.5 p-2.5 rounded border text-xs cursor-pointer ${
-                                selectedStationIndex === idx
-                                  ? 'border-[#20ce41] bg-green-50/60'
-                                  : 'border-gray-200 bg-white'
-                              }`}
-                            >
-                              <input
-                                type="radio"
-                                name="pickupStation"
-                                checked={selectedStationIndex === idx}
-                                onChange={() => setSelectedStationIndex(idx)}
-                                className="mt-0.5 text-[#20ce41]"
-                              />
-                              <div>
-                                <p className="font-bold text-gray-900">{st.name}</p>
-                                <p className="text-gray-600">{st.address}</p>
-                                <p className="text-[11px] text-gray-400">{st.hours}</p>
-                              </div>
-                            </label>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </label>
-
-                {/* Door Delivery Option */}
-                <label
-                  className={`block border rounded-md p-4 cursor-pointer transition-colors ${
-                    deliveryMethod === 'door'
-                      ? 'border-[#150089] bg-blue-50/30'
-                      : 'border-gray-200 hover:bg-gray-50'
-                  }`}
-                >
-                  <div className="flex items-start gap-3">
-                    <input
-                      type="radio"
-                      name="deliveryMethod"
-                      checked={deliveryMethod === 'door'}
-                      onChange={() => setDeliveryMethod('door')}
-                      className="mt-1 text-[#20ce41] focus:ring-[#20ce41]"
-                    />
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold text-sm text-gray-900 flex items-center gap-1.5">
-                          <Truck className="w-4 h-4 text-[#20ce41]" />
-                          Door Delivery
-                        </span>
-                        <span className="font-extrabold text-sm text-gray-900">
-                          {formatUGX(selectedRegion.doorFee)}
-                        </span>
-                      </div>
-                      <p className="text-xs text-gray-500 mt-1">
+                      <p className="text-xs text-gray-600 mt-1">
                         Delivered directly to <strong>{address || selectedRegion.name}</strong>.{' '}
                         {selectedRegion.deliveryTimeline}.
                       </p>
                     </div>
                   </div>
-                </label>
+                </div>
 
                 <div className="flex justify-end">
                   <button
@@ -689,13 +597,10 @@ export default function Checkout() {
             ) : completedSteps[2] ? (
               <div className="px-5 py-3 text-xs text-gray-700">
                 <p className="font-bold text-gray-900">
-                  {deliveryMethod === 'pickup' ? 'Pick-up Station' : 'Door Delivery'} (
-                  {deliveryFee === 0 ? 'FREE' : formatUGX(deliveryFee)})
+                  Door Delivery ({deliveryFee === 0 ? 'FREE' : formatUGX(deliveryFee)})
                 </p>
                 <p>
-                  {deliveryMethod === 'pickup'
-                    ? `${selectedStation.name} — ${selectedStation.address}`
-                    : `${address}, ${selectedRegion.name}`}
+                  {address}, {selectedRegion.name}
                 </p>
               </div>
             ) : null}
@@ -820,7 +725,7 @@ export default function Checkout() {
                         </span>
                       </div>
                       <p className="text-xs text-gray-500 mt-0.5">
-                        Pay when your package arrives at your doorstep or pickup station.
+                        Pay when your package arrives at your doorstep.
                       </p>
                     </div>
                   </div>

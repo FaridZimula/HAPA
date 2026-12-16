@@ -59,6 +59,15 @@ export default function ForgotPassword() {
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
       <div className="max-w-md w-full p-8 bg-white rounded-2xl shadow-xl border border-gray-100">
+        <div className="text-center mb-5">
+          <Link to="/" className="inline-block">
+            <img
+              src="/images/HAPA LOGO.png"
+              alt="HAPA"
+              className="brand-logo h-12 w-auto mx-auto object-contain"
+            />
+          </Link>
+        </div>
         {step === 'done' ? (
           <div className="text-center space-y-4">
             <div className="w-14 h-14 rounded-full bg-[#20ce41]/15 text-[#20ce41] flex items-center justify-center mx-auto">

@@ -1,5 +1,21 @@
 export const electronics = [
   {
+    id: 'elec-demo-1',
+    name: 'Oraimo, USB-C Fast Charging Cable (1m) — Flash Promo',
+    price: 500,
+    image: 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&q=80',
+    category: 'Electronics',
+    description: 'Durable braided USB-C fast charging cable for phones, tablets, and accessories. Special UGX 500 promo item.',
+  },
+  {
+    id: 'elec-demo-2',
+    name: 'HAPA, Earphone Pouch & Screen Cleaning Kit — Flash Promo',
+    price: 500,
+    image: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80',
+    category: 'Electronics',
+    description: 'Compact zip earphone case with microfiber screen cleaning cloth. Special UGX 500 promo item.',
+  },
+  {
     id: 'elec-101',
     name: 'Hisense, 43-Inch Full HD Smart LED TV, VIDAA OS, Wi-Fi & HDMI',
     price: 785000,

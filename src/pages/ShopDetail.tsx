@@ -84,7 +84,7 @@ export default function ShopDetail() {
 
   const qtyInCart = getItemQuantity(product.id);
   const wished = isInWishlist(product.id);
-  const qualifiesForFreePickup = product.price >= FREE_DELIVERY_THRESHOLD;
+  const qualifiesForFreeDelivery = product.price >= FREE_DELIVERY_THRESHOLD;
 
   const reviews = [
     {
@@ -114,7 +114,7 @@ export default function ShopDetail() {
       rating: 4,
       title: 'Well packaged upcountry delivery',
       comment:
-        'Arrived at the Mbarara pickup station in 3 days. Very happy with the quality.',
+        'Arrived right at my doorstep in Mbarara within 3 days. Very happy with the quality.',
       date: '2 weeks ago',
     },
   ];
@@ -137,7 +137,7 @@ export default function ShopDetail() {
     navigate('/checkout');
   };
 
-  const whatsappDirectUrl = `https://wa.me/256754507334?text=${encodeURIComponent(
+  const whatsappDirectUrl = `https://wa.me/256765458906?text=${encodeURIComponent(
     `Hello! I would like to order:\n${product.name}\nPrice: ${formatUGX(product.price)}`
   )}`;
 
@@ -278,7 +278,7 @@ export default function ShopDetail() {
                 <p className="text-xs text-gray-500 mt-1">
                   + shipping from{' '}
                   <strong className="text-gray-800">
-                    {qualifiesForFreePickup ? 'FREE Pickup' : formatUGX(selectedRegion.pickupFee)}
+                    {qualifiesForFreeDelivery ? 'FREE Delivery' : formatUGX(selectedRegion.doorFee)}
                   </strong>{' '}
                   to {selectedRegion.name}
                 </p>
@@ -352,14 +352,14 @@ export default function ShopDetail() {
                 <div className="flex items-center gap-2">
                   <Phone className="w-4 h-4 text-[#20ce41] shrink-0" />
                   <span>
-                    Call <strong className="text-[#150089]">0776 203 930</strong> to place your order
+                    Call <strong className="text-[#150089]">0765 458 906</strong> to place your order
                     directly.
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-[#150089] shrink-0" />
                   <span>
-                    Free Pickup Station delivery on orders over{' '}
+                    Free Door Delivery on orders over{' '}
                     <strong>{formatUGX(FREE_DELIVERY_THRESHOLD)}</strong>.
                   </span>
                 </div>
@@ -396,31 +396,16 @@ export default function ShopDetail() {
                 </select>
               </div>
 
-              {/* Pickup Station Option */}
-              <div className="flex items-start gap-2.5 pt-2 border-t border-gray-100">
-                <MapPin className="w-5 h-5 text-[#150089] shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-bold text-gray-900">Pickup Station</p>
-                  <p className="text-gray-600 mt-0.5">
-                    Delivery Fees:{' '}
-                    <strong className="text-[#158029]">
-                      {qualifiesForFreePickup ? 'FREE' : formatUGX(selectedRegion.pickupFee)}
-                    </strong>
-                  </p>
-                  <p className="text-gray-500 mt-0.5">{selectedRegion.deliveryTimeline}</p>
-                  <p className="text-[11px] text-[#150089] mt-1 font-medium">
-                    Hub: {selectedRegion.pickupStations[0].name}
-                  </p>
-                </div>
-              </div>
-
               {/* Door Delivery Option */}
               <div className="flex items-start gap-2.5 pt-2 border-t border-gray-100">
                 <Truck className="w-5 h-5 text-[#20ce41] shrink-0 mt-0.5" />
                 <div>
                   <p className="font-bold text-gray-900">Door Delivery</p>
                   <p className="text-gray-600 mt-0.5">
-                    Delivery Fees: <strong>{formatUGX(selectedRegion.doorFee)}</strong>
+                    Delivery Fees:{' '}
+                    <strong className="text-[#158029]">
+                      {qualifiesForFreeDelivery ? 'FREE' : formatUGX(selectedRegion.doorFee)}
+                    </strong>
                   </p>
                   <p className="text-gray-500 mt-0.5">{selectedRegion.deliveryTimeline}</p>
                 </div>

@@ -13,16 +13,14 @@
   }
 }
 
-/* ===== Muted images =====
-   Fades out and desaturates every image in the page content so it doesn't
-   overpower the text and prices. Header/footer logos are left alone.
-   Tweak the two values below to make images more or less visible. */
+/* ===== Image visibility =====
+   Full crisp visibility for product and banner images. */
 :root {
-  --img-muted-opacity: 0.5;    /* 1 = full visibility, 0 = invisible */
-  --img-muted-saturate: 0.55;  /* 1 = original colours, 0 = greyscale */
+  --img-muted-opacity: 1;
+  --img-muted-saturate: 1;
 }
 
-main img {
+main img:not(.brand-logo) {
   filter: opacity(var(--img-muted-opacity)) saturate(var(--img-muted-saturate));
   transition: filter 0.3s ease;
 }
@@ -72,24 +70,7 @@ main .group:hover img {
   overflow: hidden;
 }
 
-/* Product card responsive adjustments */
-@media (max-width: 640px) {
-  .grid.grid-cols-2 > * {
-    min-height: 320px;
-  }
-  
-  /* Ensure ADD TO CART text fits on one line in mobile */
-  .grid.grid-cols-2 button span {
-    font-size: 0.75rem;
-    line-height: 1;
-  }
-}
-
-@media (min-width: 1024px) {
-  .grid.grid-cols-4 > * {
-    min-height: 380px;
-  }
-}
+/* Legacy product grid min-height overrides removed so compact icon grids stay tight */
 
 /* Responsive banner images with 1351:353 aspect ratio */
 @media (max-width: 768px) {

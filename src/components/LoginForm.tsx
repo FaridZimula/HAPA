@@ -33,6 +33,13 @@ export default function LoginForm() {
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
       <div className="max-w-md w-full p-8 bg-white rounded-2xl shadow-xl border border-gray-100">
         <div className="text-center mb-8">
+          <Link to="/" className="inline-block mb-4">
+            <img
+              src="/images/HAPA LOGO.png"
+              alt="HAPA"
+              className="brand-logo h-14 w-auto mx-auto object-contain"
+            />
+          </Link>
           <h2 className="text-3xl font-bold text-[#150089] mb-2">Welcome Back</h2>
           <p className="text-gray-500 text-sm">Sign in to your HAPA Uganda account</p>
         </div>
@@ -112,13 +119,16 @@ export default function LoginForm() {
           />
         </div>
 
-        <div className="mt-8 text-center">
+        <div className="mt-8 text-center space-y-3">
           <p className="text-gray-600 text-sm">
             Don&apos;t have an account?{' '}
             <Link to="/register" className="text-[#20ce41] font-bold hover:underline">
               Join HAPA Now
             </Link>
           </p>
+          <Link to="/" className="inline-block text-xs font-semibold text-[#150089] hover:text-[#20ce41]">
+            ← Back to HAPA Store
+          </Link>
         </div>
       </div>
     </div>

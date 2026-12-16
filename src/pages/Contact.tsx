@@ -74,8 +74,8 @@ export default function Contact() {
                 <div>
                   <h3 className="font-semibold">WhatsApp Contacts</h3>
                   <p className="text-gray-600">
-                    Canada & USA: +(1204) 698-4791, +1 (778) 922-2041<br />
-                    Uganda: +256 776 203 930, +256 754 507 334<br />
+                    
+                    Uganda: +256 765 458 906<br />
                     <em>All numbers are on WhatsApp</em>
                   </p>
                 </div>

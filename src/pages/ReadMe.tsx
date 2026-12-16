@@ -5,7 +5,7 @@ export default function ReadMe() {
     <div className="max-w-3xl mx-auto px-4 py-16">
       <h1 className="text-4xl font-extrabold text-[#150089] mb-6">About HAPA</h1>
       <p className="text-lg text-gray-700 mb-6">
-        HAPA is Uganda&apos;s trusted online shopping destination for Electronics, Fashion, and Computing. We bring authentic global and local brands straight to your doorstep or preferred pickup station at transparent UGX prices.
+        HAPA is Uganda&apos;s trusted online shopping destination for Electronics, Fashion, and Computing. We bring authentic global and local brands straight to your doorstep at transparent UGX prices.
       </p>
       <ul className="list-disc pl-6 space-y-2 text-gray-700 mb-6">
         <li>100% genuine Electronics, Fashion, and Computing products</li>

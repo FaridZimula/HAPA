@@ -14,98 +14,55 @@ export interface EnrichedProduct extends Product {
 
 export interface UgandaRegion {
   name: string;
-  pickupFee: number;
   doorFee: number;
   deliveryTimeline: string;
-  pickupStations: { name: string; address: string; hours: string }[];
 }
 
 export const UGANDA_REGIONS: UgandaRegion[] = [
   {
     name: 'Kampala',
-    pickupFee: 3500,
     doorFee: 6000,
     deliveryTimeline: 'Same day or next business day (Express 4–24 hrs)',
-    pickupStations: [
-      { name: 'Oasis Mall Pickup Station', address: 'Yusuf Lule Rd, Central Kampala', hours: 'Mon–Sat 8:00 AM – 7:00 PM' },
-      { name: 'Acacia Mall Pickup Point', address: 'John Babiha Ave, Kololo', hours: 'Mon–Sun 9:00 AM – 8:00 PM' },
-      { name: 'Ntinda Trading Centre Station', address: 'Ntinda-Kiwatule Rd, Opposite Capital Shoppers', hours: 'Mon–Sat 8:30 AM – 6:30 PM' },
-      { name: 'Makindye Luwafu Station', address: 'Mobutu Rd, Makindye', hours: 'Mon–Sat 8:30 AM – 6:00 PM' },
-    ],
   },
   {
     name: 'Wakiso & Entebbe',
-    pickupFee: 4500,
     doorFee: 8000,
     deliveryTimeline: '1 – 2 business days',
-    pickupStations: [
-      { name: 'Victoria Mall Entebbe Station', address: 'Berkeley Rd, Entebbe', hours: 'Mon–Sun 9:00 AM – 7:00 PM' },
-      { name: 'Kira Town Pickup Point', address: 'Kira-Kasangati Rd, Kira', hours: 'Mon–Sat 8:30 AM – 6:30 PM' },
-      { name: 'Nansana Main Stage Station', address: 'Hoima Rd, Nansana', hours: 'Mon–Sat 8:30 AM – 6:30 PM' },
-    ],
   },
   {
     name: 'Mukono',
-    pickupFee: 5000,
     doorFee: 9000,
     deliveryTimeline: '1 – 2 business days',
-    pickupStations: [
-      { name: 'Mukono City Centre Station', address: 'Jinja Rd, Opposite UCU Gate', hours: 'Mon–Sat 8:30 AM – 6:00 PM' },
-    ],
   },
   {
     name: 'Jinja',
-    pickupFee: 6000,
     doorFee: 12000,
     deliveryTimeline: '2 – 3 business days',
-    pickupStations: [
-      { name: 'Jinja Main Street Pickup Hub', address: 'Main Street, Plot 24, Jinja City', hours: 'Mon–Sat 8:30 AM – 6:00 PM' },
-    ],
   },
   {
     name: 'Mbarara',
-    pickupFee: 7500,
     doorFee: 14000,
     deliveryTimeline: '2 – 4 business days',
-    pickupStations: [
-      { name: 'Mbarara High Street Pickup Station', address: 'High Street, Near Amazon Building', hours: 'Mon–Sat 8:30 AM – 6:00 PM' },
-    ],
   },
   {
     name: 'Gulu',
-    pickupFee: 8500,
     doorFee: 15000,
     deliveryTimeline: '3 – 5 business days',
-    pickupStations: [
-      { name: 'Gulu Andrea Olal Rd Station', address: 'Andrea Olal Rd, Gulu City Centre', hours: 'Mon–Sat 8:30 AM – 5:30 PM' },
-    ],
   },
   {
     name: 'Mbale',
-    pickupFee: 7500,
     doorFee: 14000,
     deliveryTimeline: '2 – 4 business days',
-    pickupStations: [
-      { name: 'Mbale Republic Street Station', address: 'Republic Street, Mbale City', hours: 'Mon–Sat 8:30 AM – 6:00 PM' },
-    ],
   },
   {
     name: 'Fort Portal',
-    pickupFee: 8000,
     doorFee: 15000,
     deliveryTimeline: '3 – 5 business days',
-    pickupStations: [
-      { name: 'Fort Portal Lugard Rd Station', address: 'Lugard Rd, Fort Portal Tourism City', hours: 'Mon–Sat 8:30 AM – 5:30 PM' },
-    ],
   },
   {
     name: 'Lira',
-    pickupFee: 8500,
     doorFee: 15000,
     deliveryTimeline: '3 – 5 business days',
-    pickupStations: [
-      { name: 'Lira Obote Avenue Station', address: 'Obote Ave, Lira City', hours: 'Mon–Sat 8:30 AM – 5:30 PM' },
-    ],
   },
 ];
 

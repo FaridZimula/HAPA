@@ -1,20 +1,15 @@
-import { motion } from 'framer-motion';
-import { MessageCircle } from 'lucide-react';
+import React from 'react';
 
 export default function WhatsAppButton() {
   return (
-    <motion.a
-      href="https://wa.me/12046984791"
+    <a
+      href="https://wa.me/256765458906"
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg z-50"
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.9 }}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
+      aria-label="Chat on WhatsApp"
+      className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#20ce41] hover:bg-[#1ab338] text-white shadow-xl flex items-center justify-center transition-transform hover:scale-110"
     >
-      <MessageCircle className="h-6 w-6" />
-    </motion.a>
+      <i className="fa-brands fa-whatsapp text-3xl" />
+    </a>
   );
 }

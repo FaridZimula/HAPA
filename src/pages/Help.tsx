@@ -31,9 +31,9 @@ const contactMethods = [
     icon: <Phone className="w-6 h-6" />,
     title: "Call Us",
     description: "Available 24/7",
-    contact: "+256 754 507 334",
+    contact: "+256 765 458 906",
     bgColor: "bg-[#150089]",
-    link: "tel:+256754507334"
+    link: "tel:+256765458906"
   },
   {
     icon: <Mail className="w-6 h-6" />,
@@ -49,7 +49,7 @@ const contactMethods = [
     description: "Available 8am - 8pm",
     contact: "Start Chat",
     bgColor: "bg-[#150089]",
-    link: "https://wa.me/256754507334"
+    link: "https://wa.me/256765458906"
   }
 ];
 

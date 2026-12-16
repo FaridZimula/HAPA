@@ -113,14 +113,14 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-6 text-white/90">
             <span className="flex items-center gap-1">
               <Sparkles className="w-3.5 h-3.5 text-[#20ce41]" />
-              Free Kampala Pickup Over UGX 180,000
+              Free Kampala Delivery Over UGX 180,000
             </span>
             <a
-              href="tel:+256776203930"
+              href="tel:+256765458906"
               className="flex items-center gap-1.5 font-bold text-white hover:text-[#20ce41] transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-[#20ce41]" />
-              CALL TO ORDER: 0776 203 930
+              CALL TO ORDER: 0765 458 906
             </a>
           </div>
         </div>
@@ -416,7 +416,7 @@ export default function Navbar() {
                       onClick={() => setActiveDropdown(null)}
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#150089]"
                     >
-                      Shipping &amp; Pickup Stations
+                      Shipping &amp; Delivery
                     </Link>
                     <Link
                       to="/help/payments"
@@ -441,7 +441,7 @@ export default function Navbar() {
                     </Link>
                     <div className="px-3 pt-2 mt-1 border-t border-gray-100">
                       <a
-                        href="https://wa.me/256754507334"
+                        href="https://wa.me/256765458906"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center justify-center gap-2 w-full bg-[#20ce41] hover:bg-[#1ab338] text-white font-bold text-xs py-2.5 rounded-md shadow-sm uppercase transition-colors"
@@ -586,10 +586,10 @@ export default function Navbar() {
                 Contact Us
               </Link>
               <a
-                href="tel:+256776203930"
+                href="tel:+256765458906"
                 className="block px-4 py-2 text-sm font-bold text-[#150089]"
               >
-                Call to Order: 0776 203 930
+                Call to Order: 0765 458 906
               </a>
             </div>
           </div>

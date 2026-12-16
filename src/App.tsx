@@ -25,11 +25,15 @@ import ForgotPassword from './pages/ForgotPassword';
 
 function AppShell() {
   const location = useLocation();
-  const isAdminRoute = location.pathname.startsWith('/admin');
+  const hideStorefrontChrome =
+    location.pathname.startsWith('/admin') ||
+    location.pathname === '/login' ||
+    location.pathname === '/register' ||
+    location.pathname === '/forgot-password';
 
   return (
     <div className="min-h-screen bg-[#f1f1f2] flex flex-col text-gray-800">
-      {!isAdminRoute && <Navbar />}
+      {!hideStorefrontChrome && <Navbar />}
       <main className="flex-grow w-full overflow-x-hidden">
         <Routes>
           <Route path="/" element={<Home />} />
@@ -57,8 +61,8 @@ function AppShell() {
           <Route path="/shop-detail/:id" element={<ShopDetail />} />
         </Routes>
       </main>
-      {!isAdminRoute && <WhatsAppButton />}
-      {!isAdminRoute && <Footer />}
+      {!hideStorefrontChrome && <WhatsAppButton />}
+      {!hideStorefrontChrome && <Footer />}
     </div>
   );
 }

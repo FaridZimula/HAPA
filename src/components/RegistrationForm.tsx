@@ -78,8 +78,15 @@ export default function RegistrationForm() {
       <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
         <div className="max-w-md w-full p-8 bg-white rounded-2xl shadow-xl border border-gray-100">
           <div className="text-center mb-6">
-            <div className="w-14 h-14 rounded-full bg-[#20ce41]/15 text-[#20ce41] flex items-center justify-center mx-auto mb-3">
-              <MailCheck className="w-7 h-7" />
+            <Link to="/" className="inline-block mb-3">
+              <img
+                src="/images/HAPA LOGO.png"
+                alt="HAPA"
+                className="brand-logo h-12 w-auto mx-auto object-contain"
+              />
+            </Link>
+            <div className="w-12 h-12 rounded-full bg-[#20ce41]/15 text-[#20ce41] flex items-center justify-center mx-auto mb-3">
+              <MailCheck className="w-6 h-6" />
             </div>
             <h2 className="text-2xl font-bold text-[#150089]">Verify Your Email</h2>
             <p className="text-sm text-gray-500 mt-1">{info}</p>
@@ -149,6 +156,13 @@ export default function RegistrationForm() {
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
       <div className="max-w-md w-full p-8 bg-white rounded-2xl shadow-xl border border-gray-100">
         <div className="text-center mb-8">
+          <Link to="/" className="inline-block mb-4">
+            <img
+              src="/images/HAPA LOGO.png"
+              alt="HAPA"
+              className="brand-logo h-14 w-auto mx-auto object-contain"
+            />
+          </Link>
           <h2 className="text-3xl font-bold text-[#150089] mb-2">Create Account</h2>
           <p className="text-gray-500 text-sm">Join HAPA Uganda today</p>
         </div>
@@ -215,7 +229,7 @@ export default function RegistrationForm() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#20ce41] focus:border-transparent transition-all outline-none"
-                placeholder="0776 000 000"
+                placeholder="0765 458 906"
                 required
               />
             </div>
@@ -280,13 +294,16 @@ export default function RegistrationForm() {
           </button>
         </form>
 
-        <div className="mt-6 text-center">
+        <div className="mt-6 text-center space-y-3">
           <p className="text-gray-600 text-sm">
             Already have an account?{' '}
             <Link to="/login" className="text-[#20ce41] font-bold hover:underline">
               Log In
             </Link>
           </p>
+          <Link to="/" className="inline-block text-xs font-semibold text-[#150089] hover:text-[#20ce41]">
+            ← Back to HAPA Store
+          </Link>
         </div>
       </div>
     </div>

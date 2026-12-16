@@ -304,7 +304,7 @@ export default function AdminDashboard() {
             <img
               src="/images/HAPA LOGO.png"
               alt="HAPA"
-              className="h-14 w-auto mx-auto mb-4 object-contain"
+              className="brand-logo h-14 w-auto mx-auto mb-4 object-contain"
             />
             <span className="inline-flex items-center gap-1.5 bg-[#150089]/10 text-[#150089] text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
               <ShieldCheck className="w-3.5 h-3.5 text-[#20ce41]" />
@@ -958,7 +958,7 @@ export default function AdminDashboard() {
                         <p className="text-2xl font-extrabold text-gray-900 mt-1">
                           {formatUGX(overview?.totalDeliveryFees || 0)}
                         </p>
-                        <p className="text-[11px] text-gray-500 mt-1">Pickup + Door delivery</p>
+                        <p className="text-[11px] text-gray-500 mt-1">Nationwide door delivery</p>
                       </div>
                     </div>
                   </div>
