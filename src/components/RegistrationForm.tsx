@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Link, useNavigate } from 'react-router-dom';
+import { UGANDA_REGIONS } from '../utils/marketplace';
 
 export default function RegistrationForm() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [region, setRegion] = useState(UGANDA_REGIONS[0].name);
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
@@ -21,7 +24,7 @@ export default function RegistrationForm() {
     setIsLoading(true);
     setError('');
     try {
-      await register(email, password, name);
+      await register(email, password, name, phone, region);
       navigate('/');
     } catch (err: any) {
       setError(err.message || 'Registration failed. Please try again.');
@@ -35,7 +38,7 @@ export default function RegistrationForm() {
       <div className="max-w-md w-full p-8 bg-white rounded-2xl shadow-xl border border-gray-100">
         <div className="text-center mb-10">
           <h2 className="text-3xl font-bold text-gray-900 mb-2">Create Account</h2>
-          <p className="text-gray-500">Join Pure Essence today</p>
+          <p className="text-gray-500">Join Hapa Uganda today</p>
         </div>
 
         {error && (
@@ -72,6 +75,39 @@ export default function RegistrationForm() {
               placeholder="name@example.com"
               required
             />
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label htmlFor="phone" className="block text-sm font-semibold text-gray-700 mb-2">
+                Phone Number
+              </label>
+              <input
+                type="tel"
+                id="phone"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#20ce41] focus:border-transparent transition-all outline-none"
+                placeholder="0776 000 000"
+                required
+              />
+            </div>
+            <div>
+              <label htmlFor="region" className="block text-sm font-semibold text-gray-700 mb-2">
+                Region / City
+              </label>
+              <select
+                id="region"
+                value={region}
+                onChange={(e) => setRegion(e.target.value)}
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-[#20ce41] focus:border-transparent transition-all outline-none bg-white"
+              >
+                {UGANDA_REGIONS.map((r) => (
+                  <option key={r.name} value={r.name}>
+                    {r.name}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
           <div>
             <label htmlFor="password" className="block text-sm font-semibold text-gray-700 mb-2">

@@ -12,6 +12,8 @@ router.post('/register', async (req, res) => {
     const email = (req.body.email || '').trim().toLowerCase();
     const password = req.body.password || '';
     const name = (req.body.name || '').trim();
+    const phone = (req.body.phone || '').trim();
+    const region = (req.body.region || '').trim();
 
     if (!email || !password) {
       return res.status(400).json({ message: 'Email and password are required' });
@@ -28,10 +30,11 @@ router.post('/register', async (req, res) => {
 
     const hashedPassword = await bcrypt.hash(password, 10);
     const createdAt = new Date().toISOString();
+    const displayName = name || email.split('@')[0];
 
     const { lastInsertId } = runSql(
-      'INSERT INTO users (email, password, name, role, createdAt) VALUES (?, ?, ?, ?, ?)',
-      [email, hashedPassword, name || email.split('@')[0], role, createdAt]
+      'INSERT INTO users (email, password, name, phone, region, role, createdAt) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      [email, hashedPassword, displayName, phone, region, role, createdAt]
     );
 
     const token = jwt.sign({ id: lastInsertId }, JWT_SECRET, { expiresIn: '7d' });
@@ -40,8 +43,10 @@ router.post('/register', async (req, res) => {
       user: {
         id: String(lastInsertId),
         email,
-        name: name || email.split('@')[0],
-        username: name || email.split('@')[0],
+        name: displayName,
+        username: displayName,
+        phone,
+        region,
         role,
       },
     });
@@ -70,6 +75,8 @@ router.post('/login', async (req, res) => {
         email: user.email,
         name: user.name,
         username: user.name || user.email.split('@')[0],
+        phone: user.phone || '',
+        region: user.region || '',
         role: user.role,
       },
     });

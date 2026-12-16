@@ -6,6 +6,8 @@ interface User {
   email: string;
   name?: string;
   username?: string;
+  phone?: string;
+  region?: string;
   role?: 'user' | 'admin';
 }
 
@@ -13,7 +15,13 @@ interface AuthContextType {
   isAuthenticated: boolean;
   user: User | null;
   login: (email: string, password: string) => Promise<void>;
-  register: (email: string, password: string, name?: string) => Promise<void>;
+  register: (
+    email: string,
+    password: string,
+    name?: string,
+    phone?: string,
+    region?: string
+  ) => Promise<void>;
   logout: () => void;
   loading: boolean;
 }
@@ -50,11 +58,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(data.user);
   };
 
-  const register = async (email: string, password: string, name?: string) => {
+  const register = async (
+    email: string,
+    password: string,
+    name?: string,
+    phone?: string,
+    region?: string
+  ) => {
     const res = await fetch(`${API_URL}/register`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password, name }),
+      body: JSON.stringify({ email, password, name, phone, region }),
     });
 
     const data = await res.json();

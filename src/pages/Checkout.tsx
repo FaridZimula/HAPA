@@ -30,11 +30,14 @@ interface PlacedOrder {
   region: string;
   deliverySummary: string;
   paymentLabel: string;
+  paymentStatus: 'paid' | 'unpaid';
   subtotal: number;
   deliveryFee: number;
   total: number;
   items: { name: string; quantity: number; price: number }[];
 }
+
+const ADMIN_WHATSAPP_NUMBER = '256765458906';
 
 export default function Checkout() {
   const { cartItems, cartCount, cartSubtotal, clearCart } = useCart();
@@ -110,6 +113,9 @@ export default function Checkout() {
         ? `Pickup Station: ${selectedStation.name} (${selectedStation.address})`
         : `Door Delivery: ${address}, ${selectedRegion.name}`;
 
+    const paymentStatus: 'paid' | 'unpaid' =
+      paymentMethod === 'pay_on_delivery' ? 'unpaid' : 'paid';
+
     const summary: PlacedOrder = {
       orderNumber,
       customerName: fullName,
@@ -117,13 +123,14 @@ export default function Checkout() {
       region: selectedRegion.name,
       deliverySummary,
       paymentLabel: paymentLabels[paymentMethod],
+      paymentStatus,
       subtotal: cartSubtotal,
       deliveryFee,
       total: grandTotal,
       items: cartItems.map((i) => ({ name: i.name, quantity: i.quantity, price: i.price })),
     };
 
-    // Persist order to Coolify MongoDB backend when available
+    // Persist order to Coolify SQLite backend when available
     try {
       await fetch(`${API_BASE_URL}/api/orders`, {
         method: 'POST',
@@ -137,6 +144,7 @@ export default function Checkout() {
           deliveryMethod,
           deliverySummary,
           paymentMethod,
+          paymentStatus,
           momoPhone,
           items: cartItems.map((i) => ({
             productId: i.id,
@@ -153,6 +161,9 @@ export default function Checkout() {
       // Keep checkout flow smooth even if backend is offline
     }
 
+    // Trigger immediate WhatsApp order alert to +256 765 458 906
+    window.open(buildWhatsAppUrl(summary), '_blank', 'noopener,noreferrer');
+
     setPlacedOrder(summary);
     clearCart();
   };
@@ -163,22 +174,22 @@ export default function Checkout() {
       .join('\n');
 
     const message = [
-      `🛍️ NEW HAPA UGANDA ORDER (${order.orderNumber})`,
+      `🔔 NEW HAPA ORDER ALERT (${order.orderNumber})`,
       ``,
       `👤 Customer: ${order.customerName}`,
       `📞 Phone: ${order.phone}`,
-      `📍 Delivery: ${order.deliverySummary}`,
+      `📍 Delivery Point: ${order.deliverySummary}`,
       ``,
-      `📦 Items:`,
+      `📦 Items Ordered:`,
       itemsText,
       ``,
       `Subtotal: ${formatUGX(order.subtotal)}`,
       `Delivery Fee: ${order.deliveryFee === 0 ? 'FREE' : formatUGX(order.deliveryFee)}`,
       `💰 TOTAL: ${formatUGX(order.total)}`,
-      `💳 Payment: ${order.paymentLabel}`,
+      `💳 Payment: ${order.paymentLabel} (${order.paymentStatus === 'paid' ? 'PAID' : 'PAY ON DELIVERY'})`,
     ].join('\n');
 
-    return `https://wa.me/256754507334?text=${encodeURIComponent(message)}`;
+    return `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   };
 
   // Order Confirmation Receipt Screen
@@ -249,7 +260,7 @@ export default function Checkout() {
                 className="flex-1 bg-[#20ce41] hover:bg-[#1ab338] text-white font-bold text-sm py-3 px-4 rounded-md flex items-center justify-center gap-2 uppercase transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
-                Send Receipt via WhatsApp
+                Send WhatsApp Alert (+256 765 458 906)
               </a>
               <button
                 type="button"

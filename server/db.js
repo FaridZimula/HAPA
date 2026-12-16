@@ -24,6 +24,14 @@ function saveDb() {
   fs.renameSync(tempPath, DB_PATH);
 }
 
+function safeAddColumn(table, columnDef) {
+  try {
+    db.run(`ALTER TABLE ${table} ADD COLUMN ${columnDef};`);
+  } catch {
+    // Column already exists
+  }
+}
+
 async function initDb() {
   if (db) return db;
   ensureDir();
@@ -42,6 +50,8 @@ async function initDb() {
       email TEXT UNIQUE NOT NULL,
       password TEXT NOT NULL,
       name TEXT,
+      phone TEXT DEFAULT '',
+      region TEXT DEFAULT '',
       role TEXT NOT NULL DEFAULT 'user',
       createdAt TEXT NOT NULL
     );
@@ -70,6 +80,7 @@ async function initDb() {
       deliveryMethod TEXT NOT NULL,
       deliverySummary TEXT NOT NULL,
       paymentMethod TEXT NOT NULL,
+      paymentStatus TEXT NOT NULL DEFAULT 'unpaid',
       momoPhone TEXT DEFAULT '',
       items TEXT NOT NULL,
       subtotal REAL NOT NULL,
@@ -88,6 +99,11 @@ async function initDb() {
       createdAt TEXT NOT NULL
     );
   `);
+
+  // Safe migrations for existing hapa.db files on Coolify Persistent Storage
+  safeAddColumn('users', "phone TEXT DEFAULT ''");
+  safeAddColumn('users', "region TEXT DEFAULT ''");
+  safeAddColumn('orders', "paymentStatus TEXT NOT NULL DEFAULT 'unpaid'");
 
   saveDb();
   console.log(`SQLite database ready at ${DB_PATH}`);
@@ -126,4 +142,3 @@ module.exports = {
   queryOne,
   runSql,
 };
-

@@ -22,7 +22,17 @@ router.get('/', auth, admin, (req, res) => {
   }
 });
 
-// Mark as read (Admin)
+// Mark all as read (Admin)
+router.put('/read-all', auth, admin, (req, res) => {
+  try {
+    runSql('UPDATE notifications SET read = 1 WHERE read = 0');
+    res.json({ message: 'All notifications marked as read' });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// Mark single as read (Admin)
 router.put('/:id/read', auth, admin, (req, res) => {
   try {
     const existing = queryOne('SELECT id FROM notifications WHERE id = ?', [Number(req.params.id)]);
